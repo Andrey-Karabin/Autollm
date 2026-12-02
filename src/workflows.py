@@ -1,3 +1,5 @@
+"""Анализ отзывов через OpenRouter."""
+
 from __future__ import annotations
 
 import asyncio
@@ -11,6 +13,7 @@ from dotenv import load_dotenv
 from openai import APIConnectionError, APIError, APIStatusError, APITimeoutError, AsyncOpenAI
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, model_validator
 
+# Поставьте False, если модель не поддерживает JSON mode.
 USE_JSON_MODE = True
 
 Category = Literal["product", "delivery", "packaging", "price", "service", "returns", "other"]
@@ -202,6 +205,7 @@ class ReviewAnalyzer:
         self.use_json_mode = use_json_mode
         self.request_gate = asyncio.Semaphore(3)
 
+    # Запрос к OpenRouter и проверка JSON.
     async def ask_json[Result: BaseModel](
         self,
         schema: type[Result],
@@ -255,12 +259,14 @@ class ReviewAnalyzer:
                     error=error,
                 ))
 
+    # Один запрос на все поля.
     async def workflow_one_shot(self, text: str, ctx: RunContext) -> ReviewAnalysis:
         return await self.ask_json(
             ReviewAnalysis, CATEGORY_REASON_TASK + "\n" + TONE_URGENCY_TASK,
             text, ctx=ctx, stage="one_shot",
         )
 
+    # Два независимых запроса.
     async def workflow_parallel(self, text: str, ctx: RunContext) -> ReviewAnalysis:
         category_reason, tone_urgency = await asyncio.gather(
             self.ask_json(CategoryReason, CATEGORY_REASON_TASK, text, ctx=ctx, stage="category_reason"),
@@ -273,6 +279,7 @@ class ReviewAnalyzer:
             raise tone_urgency
         return ReviewAnalysis(**category_reason.model_dump(), **tone_urgency.model_dump())
 
+    # Запуск выбранной архитектуры.
     async def run_workflow(self, name: WorkflowName, text: str) -> RunResult:
         workflow = WORKFLOWS[name]
         ctx = RunContext()
@@ -295,6 +302,7 @@ WORKFLOWS = {
 }
 
 
+# Ключ и модель задаются в .env.
 def create_analyzer() -> ReviewAnalyzer:
     load_dotenv()
     api_key = os.getenv("OPENROUTER_API_KEY", "").strip()

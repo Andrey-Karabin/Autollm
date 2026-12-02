@@ -1,3 +1,5 @@
+"""Проверка одного отзыва."""
+
 import asyncio
 import json
 import sys
@@ -5,11 +7,20 @@ import sys
 from data import CASES
 from workflows import WORKFLOWS, create_analyzer, run_to_dict
 
+# Выберите ID отзыва из data.py.
 REVIEW_ID = "R07"
 
+# Вставьте свой отзыв или оставьте None для выбора по ID.
+REVIEW_TEXT = None
 
+
+# Запуск обеих архитектур.
 async def main() -> int:
-    case = next((case for case in CASES if case["id"] == REVIEW_ID), None)
+    if REVIEW_TEXT is None:
+        case = next((case for case in CASES if case["id"] == REVIEW_ID), None)
+    else:
+        case = {"text": REVIEW_TEXT}
+
     if case is None:
         print(f"Отзыв с ID {REVIEW_ID} не найден.", file=sys.stderr)
         return 1
@@ -25,7 +36,8 @@ async def main() -> int:
         for workflow in WORKFLOWS:
             run = await analyzer.run_workflow(workflow, case["text"])
             details = run_to_dict(run)
-            details["matches_expected"] = details["analysis"] == case["expected"]
+            if "expected" in case:
+                details["matches_expected"] = details["analysis"] == case["expected"]
             runs[workflow] = details
 
     print(json.dumps({**case, "runs": runs}, ensure_ascii=False, indent=2))

@@ -1,3 +1,5 @@
+"""Бенчмарк One-shot и Parallel."""
+
 from __future__ import annotations
 
 import asyncio
@@ -13,10 +15,12 @@ import pandas as pd
 from data import CASES
 from workflows import WORKFLOWS, ReviewAnalyzer, RunResult, create_analyzer, run_to_dict
 
+# Путь для сохранения отчёта.
 REPORT_PATH = Path("results.json")
 SCORED_FIELDS = ("category", "reason", "sentiment", "urgency")
 
 
+# Метрики одной архитектуры.
 def summarize(results: list[tuple[dict, RunResult]]) -> dict:
     token_counts = [run.total_tokens for _, run in results if run.total_tokens is not None]
     return {
@@ -40,6 +44,7 @@ def summarize(results: list[tuple[dict, RunResult]]) -> dict:
     }
 
 
+# Полный прогон и запись отчёта.
 async def run_benchmark(analyzer: ReviewAnalyzer, output: Path) -> int:
     started = datetime.now(UTC)
     results = {method: [] for method in WORKFLOWS}
