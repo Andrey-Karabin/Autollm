@@ -1,0 +1,923 @@
+{
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "json_mode": true,
+  "started_at": "2026-12-02T18:57:46.670030+00:00",
+  "summary": {
+    "one_shot": {
+      "cases": 12,
+      "success_rate": 0.4166666666666667,
+      "category_accuracy": 0.4166666666666667,
+      "reason_accuracy": 0.4166666666666667,
+      "sentiment_accuracy": 0.4166666666666667,
+      "urgency_accuracy": 0.3333333333333333,
+      "exact_match_rate": 0.3333333333333333,
+      "mean_wall_s": 7.600651083349173,
+      "mean_calls": 1,
+      "mean_tokens": 1549.8333333333333,
+      "runs_with_known_tokens": 6
+    },
+    "parallel": {
+      "cases": 12,
+      "success_rate": 0.4166666666666667,
+      "category_accuracy": 0.4166666666666667,
+      "reason_accuracy": 0.4166666666666667,
+      "sentiment_accuracy": 0.4166666666666667,
+      "urgency_accuracy": 0.3333333333333333,
+      "exact_match_rate": 0.3333333333333333,
+      "mean_wall_s": 4.458264641677185,
+      "mean_calls": 2,
+      "mean_tokens": 1657.8,
+      "runs_with_known_tokens": 5
+    }
+  },
+  "cases": [
+    {
+      "id": "R01",
+      "text": "Доставили на день раньше обещанного. Очень доволен скоростью!",
+      "expected": {
+        "category": "delivery",
+        "reason": "on_time_delivery",
+        "sentiment": "positive",
+        "urgency": "low"
+      },
+      "runs": {
+        "one_shot": {
+          "success": true,
+          "analysis": {
+            "sentiment": "positive",
+            "urgency": "low",
+            "category": "delivery",
+            "reason": "on_time_delivery"
+          },
+          "error": null,
+          "wall_time_s": 9.7674114999827,
+          "api_calls": 1,
+          "total_tokens": 1334,
+          "trace": [
+            {
+              "stage": "one_shot",
+              "offset_s": 0.0006142000202089548,
+              "latency_s": 9.76676679996308,
+              "prompt_tokens": 1111,
+              "completion_tokens": 223,
+              "total_tokens": 1334,
+              "success": true,
+              "output_data": {
+                "sentiment": "positive",
+                "urgency": "low",
+                "category": "delivery",
+                "reason": "on_time_delivery"
+              },
+              "error": null
+            }
+          ]
+        },
+        "parallel": {
+          "success": true,
+          "analysis": {
+            "sentiment": "positive",
+            "urgency": "low",
+            "category": "delivery",
+            "reason": "on_time_delivery"
+          },
+          "error": null,
+          "wall_time_s": 3.5875847999705,
+          "api_calls": 2,
+          "total_tokens": 1548,
+          "trace": [
+            {
+              "stage": "category_reason",
+              "offset_s": 0.00037129991687834263,
+              "latency_s": 3.2717277000192553,
+              "prompt_tokens": 819,
+              "completion_tokens": 156,
+              "total_tokens": 975,
+              "success": true,
+              "output_data": {
+                "category": "delivery",
+                "reason": "on_time_delivery"
+              },
+              "error": null
+            },
+            {
+              "stage": "tone_urgency",
+              "offset_s": 0.002036700025200844,
+              "latency_s": 3.585472699953243,
+              "prompt_tokens": 446,
+              "completion_tokens": 127,
+              "total_tokens": 573,
+              "success": true,
+              "output_data": {
+                "sentiment": "positive",
+                "urgency": "low"
+              },
+              "error": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "R02",
+      "text": "У нового рюкзака с первого дня заедает молния. Хочу заменить его.",
+      "expected": {
+        "category": "product",
+        "reason": "defect",
+        "sentiment": "negative",
+        "urgency": "medium"
+      },
+      "runs": {
+        "one_shot": {
+          "success": true,
+          "analysis": {
+            "sentiment": "negative",
+            "urgency": "medium",
+            "category": "product",
+            "reason": "defect"
+          },
+          "error": null,
+          "wall_time_s": 8.195104699931107,
+          "api_calls": 1,
+          "total_tokens": 1532,
+          "trace": [
+            {
+              "stage": "one_shot",
+              "offset_s": 0.0003895999398082495,
+              "latency_s": 8.194696200080216,
+              "prompt_tokens": 1116,
+              "completion_tokens": 416,
+              "total_tokens": 1532,
+              "success": true,
+              "output_data": {
+                "sentiment": "negative",
+                "urgency": "medium",
+                "category": "product",
+                "reason": "defect"
+              },
+              "error": null
+            }
+          ]
+        },
+        "parallel": {
+          "success": true,
+          "analysis": {
+            "sentiment": "negative",
+            "urgency": "medium",
+            "category": "product",
+            "reason": "defect"
+          },
+          "error": null,
+          "wall_time_s": 5.536580200074241,
+          "api_calls": 2,
+          "total_tokens": 1682,
+          "trace": [
+            {
+              "stage": "category_reason",
+              "offset_s": 0.00032110000029206276,
+              "latency_s": 4.911879100021906,
+              "prompt_tokens": 824,
+              "completion_tokens": 212,
+              "total_tokens": 1036,
+              "success": true,
+              "output_data": {
+                "category": "product",
+                "reason": "defect"
+              },
+              "error": null
+            },
+            {
+              "stage": "tone_urgency",
+              "offset_s": 0.001639600028283894,
+              "latency_s": 5.534888399997726,
+              "prompt_tokens": 451,
+              "completion_tokens": 195,
+              "total_tokens": 646,
+              "success": true,
+              "output_data": {
+                "sentiment": "negative",
+                "urgency": "medium"
+              },
+              "error": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "R03",
+      "text": "Коробка пришла вся мятая, дарить в ней было стыдно. Сам товар цел.",
+      "expected": {
+        "category": "packaging",
+        "reason": "damaged_packaging",
+        "sentiment": "negative",
+        "urgency": "low"
+      },
+      "runs": {
+        "one_shot": {
+          "success": true,
+          "analysis": {
+            "sentiment": "negative",
+            "urgency": "medium",
+            "category": "packaging",
+            "reason": "damaged_packaging"
+          },
+          "error": null,
+          "wall_time_s": 10.097791100037284,
+          "api_calls": 1,
+          "total_tokens": 1717,
+          "trace": [
+            {
+              "stage": "one_shot",
+              "offset_s": 0.00032739993184804916,
+              "latency_s": 10.0974436000688,
+              "prompt_tokens": 1118,
+              "completion_tokens": 599,
+              "total_tokens": 1717,
+              "success": true,
+              "output_data": {
+                "sentiment": "negative",
+                "urgency": "medium",
+                "category": "packaging",
+                "reason": "damaged_packaging"
+              },
+              "error": null
+            }
+          ]
+        },
+        "parallel": {
+          "success": true,
+          "analysis": {
+            "sentiment": "negative",
+            "urgency": "medium",
+            "category": "packaging",
+            "reason": "damaged_packaging"
+          },
+          "error": null,
+          "wall_time_s": 20.000421999953687,
+          "api_calls": 2,
+          "total_tokens": 1808,
+          "trace": [
+            {
+              "stage": "category_reason",
+              "offset_s": 0.00036289996933192015,
+              "latency_s": 3.9024612000212073,
+              "prompt_tokens": 826,
+              "completion_tokens": 194,
+              "total_tokens": 1020,
+              "success": true,
+              "output_data": {
+                "category": "packaging",
+                "reason": "damaged_packaging"
+              },
+              "error": null
+            },
+            {
+              "stage": "tone_urgency",
+              "offset_s": 0.0017779999179765582,
+              "latency_s": 19.99859520001337,
+              "prompt_tokens": 453,
+              "completion_tokens": 335,
+              "total_tokens": 788,
+              "success": true,
+              "output_data": {
+                "sentiment": "negative",
+                "urgency": "medium"
+              },
+              "error": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "R04",
+      "text": "За такую цену комплект просто отличный. Очень выгодная покупка.",
+      "expected": {
+        "category": "price",
+        "reason": "good_value",
+        "sentiment": "positive",
+        "urgency": "low"
+      },
+      "runs": {
+        "one_shot": {
+          "success": true,
+          "analysis": {
+            "sentiment": "positive",
+            "urgency": "low",
+            "category": "price",
+            "reason": "good_value"
+          },
+          "error": null,
+          "wall_time_s": 40.06502770003863,
+          "api_calls": 1,
+          "total_tokens": 1431,
+          "trace": [
+            {
+              "stage": "one_shot",
+              "offset_s": 0.00035089999437332153,
+              "latency_s": 40.064655900001526,
+              "prompt_tokens": 1114,
+              "completion_tokens": 317,
+              "total_tokens": 1431,
+              "success": true,
+              "output_data": {
+                "sentiment": "positive",
+                "urgency": "low",
+                "category": "price",
+                "reason": "good_value"
+              },
+              "error": null
+            }
+          ]
+        },
+        "parallel": {
+          "success": true,
+          "analysis": {
+            "sentiment": "positive",
+            "urgency": "low",
+            "category": "price",
+            "reason": "good_value"
+          },
+          "error": null,
+          "wall_time_s": 4.693671900080517,
+          "api_calls": 2,
+          "total_tokens": 1574,
+          "trace": [
+            {
+              "stage": "tone_urgency",
+              "offset_s": 0.0016505001112818718,
+              "latency_s": 4.575296999886632,
+              "prompt_tokens": 449,
+              "completion_tokens": 131,
+              "total_tokens": 580,
+              "success": true,
+              "output_data": {
+                "sentiment": "positive",
+                "urgency": "low"
+              },
+              "error": null
+            },
+            {
+              "stage": "category_reason",
+              "offset_s": 0.00035580003168433905,
+              "latency_s": 4.6932729000691324,
+              "prompt_tokens": 822,
+              "completion_tokens": 172,
+              "total_tokens": 994,
+              "success": true,
+              "output_data": {
+                "category": "price",
+                "reason": "good_value"
+              },
+              "error": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "R05",
+      "text": "Возврат приняли, но деньги уже две недели не пришли. Прошу перечислить их до завтра.",
+      "expected": {
+        "category": "returns",
+        "reason": "refund_delay",
+        "sentiment": "negative",
+        "urgency": "high"
+      },
+      "runs": {
+        "one_shot": {
+          "success": true,
+          "analysis": {
+            "sentiment": "negative",
+            "urgency": "high",
+            "category": "returns",
+            "reason": "refund_delay"
+          },
+          "error": null,
+          "wall_time_s": 6.895593099994585,
+          "api_calls": 1,
+          "total_tokens": 1462,
+          "trace": [
+            {
+              "stage": "one_shot",
+              "offset_s": 0.0003424999304115772,
+              "latency_s": 6.895232000038959,
+              "prompt_tokens": 1122,
+              "completion_tokens": 340,
+              "total_tokens": 1462,
+              "success": true,
+              "output_data": {
+                "sentiment": "negative",
+                "urgency": "high",
+                "category": "returns",
+                "reason": "refund_delay"
+              },
+              "error": null
+            }
+          ]
+        },
+        "parallel": {
+          "success": true,
+          "analysis": {
+            "sentiment": "negative",
+            "urgency": "high",
+            "category": "returns",
+            "reason": "refund_delay"
+          },
+          "error": null,
+          "wall_time_s": 5.830711200018413,
+          "api_calls": 2,
+          "total_tokens": 1677,
+          "trace": [
+            {
+              "stage": "category_reason",
+              "offset_s": 0.00029440002981573343,
+              "latency_s": 3.073054000036791,
+              "prompt_tokens": 830,
+              "completion_tokens": 172,
+              "total_tokens": 1002,
+              "success": true,
+              "output_data": {
+                "category": "returns",
+                "reason": "refund_delay"
+              },
+              "error": null
+            },
+            {
+              "stage": "tone_urgency",
+              "offset_s": 0.0017519000684842467,
+              "latency_s": 5.828908700030297,
+              "prompt_tokens": 457,
+              "completion_tokens": 218,
+              "total_tokens": 675,
+              "success": true,
+              "output_data": {
+                "sentiment": "negative",
+                "urgency": "high"
+              },
+              "error": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "R06",
+      "text": "Проблему уже решили, но оператор разговаривал со мной грубо. Больше к вам не обращусь.",
+      "expected": {
+        "category": "service",
+        "reason": "poor_service",
+        "sentiment": "negative",
+        "urgency": "low"
+      },
+      "runs": {
+        "one_shot": {
+          "success": false,
+          "analysis": null,
+          "error": "one_shot: Модель вернула пустой ответ",
+          "wall_time_s": 15.306800300022587,
+          "api_calls": 1,
+          "total_tokens": 1823,
+          "trace": [
+            {
+              "stage": "one_shot",
+              "offset_s": 0.00030419998802244663,
+              "latency_s": 15.306482500047423,
+              "prompt_tokens": 1123,
+              "completion_tokens": 700,
+              "total_tokens": 1823,
+              "success": false,
+              "output_data": null,
+              "error": "Модель вернула пустой ответ"
+            }
+          ]
+        },
+        "parallel": {
+          "success": false,
+          "analysis": null,
+          "error": "category_reason: OpenRouter HTTP 429: превышен лимит запросов | tone_urgency: OpenRouter HTTP 429: превышен лимит запросов",
+          "wall_time_s": 0.3647869999986142,
+          "api_calls": 2,
+          "total_tokens": null,
+          "trace": [
+            {
+              "stage": "category_reason",
+              "offset_s": 0.00030720001086592674,
+              "latency_s": 0.14302880002651364,
+              "prompt_tokens": null,
+              "completion_tokens": null,
+              "total_tokens": null,
+              "success": false,
+              "output_data": null,
+              "error": "OpenRouter HTTP 429: превышен лимит запросов"
+            },
+            {
+              "stage": "tone_urgency",
+              "offset_s": 0.0016274000518023968,
+              "latency_s": 0.3631254999199882,
+              "prompt_tokens": null,
+              "completion_tokens": null,
+              "total_tokens": null,
+              "success": false,
+              "output_data": null,
+              "error": "OpenRouter HTTP 429: превышен лимит запросов"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "R07",
+      "text": "Кроссовки удобные, но главный минус — их привезли на три дня позже обещанного.",
+      "expected": {
+        "category": "delivery",
+        "reason": "late_delivery",
+        "sentiment": "mixed",
+        "urgency": "low"
+      },
+      "runs": {
+        "one_shot": {
+          "success": false,
+          "analysis": null,
+          "error": "one_shot: OpenRouter HTTP 429: превышен лимит запросов",
+          "wall_time_s": 0.13584650005213916,
+          "api_calls": 1,
+          "total_tokens": null,
+          "trace": [
+            {
+              "stage": "one_shot",
+              "offset_s": 0.0004121999954804778,
+              "latency_s": 0.13541089999489486,
+              "prompt_tokens": null,
+              "completion_tokens": null,
+              "total_tokens": null,
+              "success": false,
+              "output_data": null,
+              "error": "OpenRouter HTTP 429: превышен лимит запросов"
+            }
+          ]
+        },
+        "parallel": {
+          "success": false,
+          "analysis": null,
+          "error": "tone_urgency: OpenRouter HTTP 429: превышен лимит запросов | category_reason: OpenRouter HTTP 429: превышен лимит запросов",
+          "wall_time_s": 0.12458850000984967,
+          "api_calls": 2,
+          "total_tokens": null,
+          "trace": [
+            {
+              "stage": "tone_urgency",
+              "offset_s": 0.0018628999823704362,
+              "latency_s": 0.10748020000755787,
+              "prompt_tokens": null,
+              "completion_tokens": null,
+              "total_tokens": null,
+              "success": false,
+              "output_data": null,
+              "error": "OpenRouter HTTP 429: превышен лимит запросов"
+            },
+            {
+              "stage": "category_reason",
+              "offset_s": 0.0005003999685868621,
+              "latency_s": 0.12405940005555749,
+              "prompt_tokens": null,
+              "completion_tokens": null,
+              "total_tokens": null,
+              "success": false,
+              "output_data": null,
+              "error": "OpenRouter HTTP 429: превышен лимит запросов"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "R08",
+      "text": "Просто образцовая доставка: срок вышел три дня назад, посылки всё ещё нет.",
+      "expected": {
+        "category": "delivery",
+        "reason": "order_not_received",
+        "sentiment": "negative",
+        "urgency": "medium"
+      },
+      "runs": {
+        "one_shot": {
+          "success": false,
+          "analysis": null,
+          "error": "one_shot: OpenRouter HTTP 429: превышен лимит запросов",
+          "wall_time_s": 0.13364130002446473,
+          "api_calls": 1,
+          "total_tokens": null,
+          "trace": [
+            {
+              "stage": "one_shot",
+              "offset_s": 0.00037429993972182274,
+              "latency_s": 0.13324270001612604,
+              "prompt_tokens": null,
+              "completion_tokens": null,
+              "total_tokens": null,
+              "success": false,
+              "output_data": null,
+              "error": "OpenRouter HTTP 429: превышен лимит запросов"
+            }
+          ]
+        },
+        "parallel": {
+          "success": false,
+          "analysis": null,
+          "error": "tone_urgency: OpenRouter HTTP 429: превышен лимит запросов",
+          "wall_time_s": 12.487542400020175,
+          "api_calls": 2,
+          "total_tokens": null,
+          "trace": [
+            {
+              "stage": "tone_urgency",
+              "offset_s": 0.0016105999238789082,
+              "latency_s": 0.10649210005067289,
+              "prompt_tokens": null,
+              "completion_tokens": null,
+              "total_tokens": null,
+              "success": false,
+              "output_data": null,
+              "error": "OpenRouter HTTP 429: превышен лимит запросов"
+            },
+            {
+              "stage": "category_reason",
+              "offset_s": 0.00034060003235936165,
+              "latency_s": 12.487158799893223,
+              "prompt_tokens": 823,
+              "completion_tokens": 270,
+              "total_tokens": 1093,
+              "success": true,
+              "output_data": {
+                "category": "delivery",
+                "reason": "order_not_received"
+              },
+              "error": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "R09",
+      "text": "При первом включении новый чайник заискрил и пошёл дым. Это опасно!",
+      "expected": {
+        "category": "product",
+        "reason": "defect",
+        "sentiment": "negative",
+        "urgency": "high"
+      },
+      "runs": {
+        "one_shot": {
+          "success": false,
+          "analysis": null,
+          "error": "one_shot: OpenRouter HTTP 429: превышен лимит запросов",
+          "wall_time_s": 0.13831580011174083,
+          "api_calls": 1,
+          "total_tokens": null,
+          "trace": [
+            {
+              "stage": "one_shot",
+              "offset_s": 0.0003333000931888819,
+              "latency_s": 0.13795409991871566,
+              "prompt_tokens": null,
+              "completion_tokens": null,
+              "total_tokens": null,
+              "success": false,
+              "output_data": null,
+              "error": "OpenRouter HTTP 429: превышен лимит запросов"
+            }
+          ]
+        },
+        "parallel": {
+          "success": false,
+          "analysis": null,
+          "error": "category_reason: OpenRouter HTTP 429: превышен лимит запросов | tone_urgency: OpenRouter HTTP 429: превышен лимит запросов",
+          "wall_time_s": 0.4088925999822095,
+          "api_calls": 2,
+          "total_tokens": null,
+          "trace": [
+            {
+              "stage": "category_reason",
+              "offset_s": 0.0003424000460654497,
+              "latency_s": 0.14585269999224693,
+              "prompt_tokens": null,
+              "completion_tokens": null,
+              "total_tokens": null,
+              "success": false,
+              "output_data": null,
+              "error": "OpenRouter HTTP 429: превышен лимит запросов"
+            },
+            {
+              "stage": "tone_urgency",
+              "offset_s": 0.0017093999776989222,
+              "latency_s": 0.4071527000050992,
+              "prompt_tokens": null,
+              "completion_tokens": null,
+              "total_tokens": null,
+              "success": false,
+              "output_data": null,
+              "error": "OpenRouter HTTP 429: превышен лимит запросов"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "R10",
+      "text": "В целом всё отлично!",
+      "expected": {
+        "category": "other",
+        "reason": "unspecified",
+        "sentiment": "positive",
+        "urgency": "low"
+      },
+      "runs": {
+        "one_shot": {
+          "success": false,
+          "analysis": null,
+          "error": "one_shot: OpenRouter HTTP 429: превышен лимит запросов",
+          "wall_time_s": 0.2175207999534905,
+          "api_calls": 1,
+          "total_tokens": null,
+          "trace": [
+            {
+              "stage": "one_shot",
+              "offset_s": 0.0003779999678954482,
+              "latency_s": 0.21712189994286746,
+              "prompt_tokens": null,
+              "completion_tokens": null,
+              "total_tokens": null,
+              "success": false,
+              "output_data": null,
+              "error": "OpenRouter HTTP 429: превышен лимит запросов"
+            }
+          ]
+        },
+        "parallel": {
+          "success": false,
+          "analysis": null,
+          "error": "tone_urgency: OpenRouter HTTP 429: превышен лимит запросов | category_reason: OpenRouter HTTP 429: превышен лимит запросов",
+          "wall_time_s": 0.15466270002070814,
+          "api_calls": 2,
+          "total_tokens": null,
+          "trace": [
+            {
+              "stage": "tone_urgency",
+              "offset_s": 0.0018835000228136778,
+              "latency_s": 0.11812510003801435,
+              "prompt_tokens": null,
+              "completion_tokens": null,
+              "total_tokens": null,
+              "success": false,
+              "output_data": null,
+              "error": "OpenRouter HTTP 429: превышен лимит запросов"
+            },
+            {
+              "stage": "category_reason",
+              "offset_s": 0.0005725000519305468,
+              "latency_s": 0.15406750002875924,
+              "prompt_tokens": null,
+              "completion_tokens": null,
+              "total_tokens": null,
+              "success": false,
+              "output_data": null,
+              "error": "OpenRouter HTTP 429: превышен лимит запросов"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "R11",
+      "text": "Оформил возврат через личный кабинет. Заявку приняли.",
+      "expected": {
+        "category": "returns",
+        "reason": "return_process",
+        "sentiment": "neutral",
+        "urgency": "low"
+      },
+      "runs": {
+        "one_shot": {
+          "success": false,
+          "analysis": null,
+          "error": "one_shot: OpenRouter HTTP 429: превышен лимит запросов",
+          "wall_time_s": 0.11906050005927682,
+          "api_calls": 1,
+          "total_tokens": null,
+          "trace": [
+            {
+              "stage": "one_shot",
+              "offset_s": 0.0003684000112116337,
+              "latency_s": 0.1186659000813961,
+              "prompt_tokens": null,
+              "completion_tokens": null,
+              "total_tokens": null,
+              "success": false,
+              "output_data": null,
+              "error": "OpenRouter HTTP 429: превышен лимит запросов"
+            }
+          ]
+        },
+        "parallel": {
+          "success": false,
+          "analysis": null,
+          "error": "category_reason: OpenRouter HTTP 429: превышен лимит запросов | tone_urgency: OpenRouter HTTP 429: превышен лимит запросов",
+          "wall_time_s": 0.14684149995446205,
+          "api_calls": 2,
+          "total_tokens": null,
+          "trace": [
+            {
+              "stage": "category_reason",
+              "offset_s": 0.0003212000010535121,
+              "latency_s": 0.13115919998381287,
+              "prompt_tokens": null,
+              "completion_tokens": null,
+              "total_tokens": null,
+              "success": false,
+              "output_data": null,
+              "error": "OpenRouter HTTP 429: превышен лимит запросов"
+            },
+            {
+              "stage": "tone_urgency",
+              "offset_s": 0.0016286999452859163,
+              "latency_s": 0.14518170000519603,
+              "prompt_tokens": null,
+              "completion_tokens": null,
+              "total_tokens": null,
+              "success": false,
+              "output_data": null,
+              "error": "OpenRouter HTTP 429: превышен лимит запросов"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "R12",
+      "text": "Ассортимент магазина разочаровал: в каталоге всего два варианта расцветки.",
+      "expected": {
+        "category": "other",
+        "reason": "other_reason",
+        "sentiment": "negative",
+        "urgency": "low"
+      },
+      "runs": {
+        "one_shot": {
+          "success": false,
+          "analysis": null,
+          "error": "one_shot: OpenRouter HTTP 429: превышен лимит запросов",
+          "wall_time_s": 0.13569969998206943,
+          "api_calls": 1,
+          "total_tokens": null,
+          "trace": [
+            {
+              "stage": "one_shot",
+              "offset_s": 0.0003229000139981508,
+              "latency_s": 0.13535360002424568,
+              "prompt_tokens": null,
+              "completion_tokens": null,
+              "total_tokens": null,
+              "success": false,
+              "output_data": null,
+              "error": "OpenRouter HTTP 429: превышен лимит запросов"
+            }
+          ]
+        },
+        "parallel": {
+          "success": false,
+          "analysis": null,
+          "error": "tone_urgency: OpenRouter HTTP 429: превышен лимит запросов | category_reason: OpenRouter HTTP 429: превышен лимит запросов",
+          "wall_time_s": 0.16289090004283935,
+          "api_calls": 2,
+          "total_tokens": null,
+          "trace": [
+            {
+              "stage": "tone_urgency",
+              "offset_s": 0.0017076999647542834,
+              "latency_s": 0.11744130006991327,
+              "prompt_tokens": null,
+              "completion_tokens": null,
+              "total_tokens": null,
+              "success": false,
+              "output_data": null,
+              "error": "OpenRouter HTTP 429: превышен лимит запросов"
+            },
+            {
+              "stage": "category_reason",
+              "offset_s": 0.0002981999423354864,
+              "latency_s": 0.16256379999686033,
+              "prompt_tokens": null,
+              "completion_tokens": null,
+              "total_tokens": null,
+              "success": false,
+              "output_data": null,
+              "error": "OpenRouter HTTP 429: превышен лимит запросов"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
