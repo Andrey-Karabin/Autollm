@@ -8,7 +8,7 @@ from data import CASES
 from workflows import WORKFLOWS, create_analyzer, run_to_dict
 
 # Выберите ID отзыва из data.py.
-REVIEW_ID = "R07"
+REVIEW_ID = "R12"
 
 # Вставьте свой отзыв или оставьте None для выбора по ID.
 REVIEW_TEXT = None

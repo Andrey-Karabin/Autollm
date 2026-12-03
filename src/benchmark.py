@@ -22,10 +22,13 @@ SCORED_FIELDS = ("category", "reason", "sentiment", "urgency")
 
 # Метрики одной архитектуры.
 def summarize(results: list[tuple[dict, RunResult]]) -> dict:
+    total_cases = len(results)
+    successful_cases = sum(run.success for _, run in results)
     token_counts = [run.total_tokens for _, run in results if run.total_tokens is not None]
     return {
-        "cases": len(results),
-        "success_rate": mean(run.success for _, run in results),
+        "total_cases": total_cases,
+        "successful_cases": successful_cases,
+        "success_rate": successful_cases / total_cases,
         **{
             f"{field}_accuracy": mean(
                 run.analysis is not None and getattr(run.analysis, field) == case["expected"][field]
@@ -33,14 +36,13 @@ def summarize(results: list[tuple[dict, RunResult]]) -> dict:
             )
             for field in SCORED_FIELDS
         },
-        "exact_match_rate": mean(
+        "full_exact_match_rate": mean(
             run.analysis is not None and run.analysis.model_dump() == case["expected"]
             for case, run in results
         ),
-        "mean_wall_s": mean(run.wall_time_s for _, run in results),
+        "mean_elapsed_time_s": mean(run.elapsed_time_s for _, run in results),
         "mean_calls": mean(run.api_calls for _, run in results),
-        "mean_tokens": mean(token_counts) if token_counts else None,
-        "runs_with_known_tokens": len(token_counts),
+        "mean_tokens_per_case": mean(token_counts) if len(token_counts) == total_cases else None,
     }
 
 
@@ -56,7 +58,7 @@ async def run_benchmark(analyzer: ReviewAnalyzer, output: Path) -> int:
             results[method].append((case, run))
             case_runs[method] = run_to_dict(run)
             status = "OK" if run.success else run.error
-            print(f"{case['id']} {method}: {status} ({run.wall_time_s:.2f} с)", file=sys.stderr, flush=True)
+            print(f"{case['id']} {method}: {status} ({run.elapsed_time_s:.2f} с)", file=sys.stderr, flush=True)
         rows.append({**case, "runs": case_runs})
 
     summary = {method: summarize(runs) for method, runs in results.items()}

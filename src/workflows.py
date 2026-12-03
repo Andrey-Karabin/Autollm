@@ -125,6 +125,7 @@ class StepLog:
     success: bool
     output_data: dict | None
     error: str | None
+    finish_reason: str | None = None
 
 
 @dataclass
@@ -137,7 +138,7 @@ class RunContext:
 class RunResult:
     workflow: str
     analysis: ReviewAnalysis | None
-    wall_time_s: float
+    elapsed_time_s: float
     trace: list[StepLog]
     error: str | None = None
 
@@ -162,14 +163,14 @@ def run_to_dict(run: RunResult) -> dict:
         "success": run.success,
         "analysis": run.analysis.model_dump() if run.analysis else None,
         "error": run.error,
-        "wall_time_s": run.wall_time_s,
+        "elapsed_time_s": run.elapsed_time_s,
         "api_calls": run.api_calls,
         "total_tokens": run.total_tokens,
         "trace": [asdict(step) for step in run.trace],
     }
 
 
-class EmptyModelResponse(ValueError):
+class ModelResponseError(ValueError):
     pass
 
 
@@ -193,8 +194,8 @@ def describe_error(exc: Exception) -> str:
         if any(error["type"] == "value_error" for error in errors):
             return "Причина не соответствует категории"
         return "Ответ модели не соответствует JSON Schema"
-    if isinstance(exc, EmptyModelResponse):
-        return "Модель вернула пустой ответ"
+    if isinstance(exc, ModelResponseError):
+        return str(exc)
     return type(exc).__name__
 
 
@@ -227,18 +228,23 @@ class ReviewAnalyzer:
             usage = None
             parsed = None
             error = None
+            finish_reason = None
             try:
                 response = await self.client.chat.completions.create(
-                    model=self.model, messages=messages, temperature=0, max_tokens=700, **options
+                    model=self.model, messages=messages, temperature=0, max_tokens=1000, **options
                 )
                 usage = getattr(response, "usage", None)
                 choices = getattr(response, "choices", None)
-                raw = choices[0].message.content if choices else None
+                choice = choices[0] if choices else None
+                finish_reason = getattr(choice, "finish_reason", None)
+                if finish_reason == "length":
+                    raise ModelResponseError("Достигнут лимит токенов ответа")
+                raw = choice.message.content if choice else None
                 if not isinstance(raw, str) or not raw.strip():
-                    raise EmptyModelResponse()
+                    raise ModelResponseError("Модель вернула пустой ответ")
                 parsed = schema.model_validate_json(raw)
                 return parsed
-            except (APIError, ValidationError, EmptyModelResponse) as exc:
+            except (APIError, ValidationError, ModelResponseError) as exc:
                 error = describe_error(exc)
                 raise
             finally:
@@ -257,6 +263,7 @@ class ReviewAnalyzer:
                     success=parsed is not None,
                     output_data=parsed.model_dump() if parsed is not None else None,
                     error=error,
+                    finish_reason=finish_reason,
                 ))
 
     # Один запрос на все поля.
@@ -290,7 +297,7 @@ class ReviewAnalyzer:
         error = None
         try:
             analysis = await workflow(self, text.strip(), ctx)
-        except (APIError, ValidationError, EmptyModelResponse) as exc:
+        except (APIError, ValidationError, ModelResponseError) as exc:
             errors = [f"{step.stage}: {step.error}" for step in ctx.trace if step.error is not None]
             error = " | ".join(errors) or describe_error(exc)
         return RunResult(name, analysis, time.perf_counter() - ctx.start_s, ctx.trace, error)
