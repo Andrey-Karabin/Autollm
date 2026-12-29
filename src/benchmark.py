@@ -16,7 +16,7 @@ from data import CASES
 from workflows import WORKFLOWS, ReviewAnalyzer, RunResult, create_analyzer, run_to_dict
 
 # Путь для сохранения отчёта.
-REPORT_PATH = Path("results.json")
+REPORT_PATH = Path(__file__).resolve().parents[1] / "results" / "results.json"
 SCORED_FIELDS = ("category", "reason", "sentiment", "urgency")
 
 
