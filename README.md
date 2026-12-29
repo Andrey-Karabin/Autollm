@@ -16,7 +16,7 @@ Parallel               ┌─ LLM {category, reason}    ─┐
 
 ## Запуск
 
-Нужны Python 3.12+, `uv`, ключ и модель OpenRouter. Запускайте команды из корня проекта. Для первой настройки создайте `.env` по образцу `.env.example` и заполните `OPENROUTER_API_KEY` и `OPENROUTER_MODEL`.
+Нужны Python 3.12+, `uv`, API ключ и модель OpenRouter. Запускайте команды из корня проекта. Для первой настройки создайте `.env` по образцу `.env.example` и заполните `OPENROUTER_API_KEY` и `OPENROUTER_MODEL`.
 
 ```powershell
 uv sync --locked
