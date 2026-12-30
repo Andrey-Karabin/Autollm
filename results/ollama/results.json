@@ -1,0 +1,1058 @@
+{
+  "provider": "ollama",
+  "model": "qwen2.5:3b",
+  "json_mode": true,
+  "started_at": "2026-12-30T12:16:05.712851+00:00",
+  "summary": {
+    "one_shot": {
+      "total_cases": 12,
+      "successful_cases": 9,
+      "success_rate": 0.75,
+      "category_accuracy": 0.6666666666666666,
+      "reason_accuracy": 0.5833333333333334,
+      "sentiment_accuracy": 0.6666666666666666,
+      "urgency_accuracy": 0.6666666666666666,
+      "full_exact_match_rate": 0.5,
+      "mean_elapsed_time_s": 2.5895540657559954,
+      "mean_calls": 1,
+      "mean_tokens_per_case": 1198.4166666666667
+    },
+    "parallel": {
+      "total_cases": 12,
+      "successful_cases": 10,
+      "success_rate": 0.8333333333333334,
+      "category_accuracy": 0.8333333333333334,
+      "reason_accuracy": 0.75,
+      "sentiment_accuracy": 0.75,
+      "urgency_accuracy": 0.8333333333333334,
+      "full_exact_match_rate": 0.6666666666666666,
+      "mean_elapsed_time_s": 2.0318328334833495,
+      "mean_calls": 2,
+      "mean_tokens_per_case": 1360
+    }
+  },
+  "cases": [
+    {
+      "id": "R01",
+      "text": "Доставили на день раньше обещанного. Очень доволен скоростью!",
+      "expected": {
+        "category": "delivery",
+        "reason": "on_time_delivery",
+        "sentiment": "positive",
+        "urgency": "low"
+      },
+      "runs": {
+        "one_shot": {
+          "success": true,
+          "analysis": {
+            "sentiment": "positive",
+            "urgency": "low",
+            "category": "delivery",
+            "reason": "on_time_delivery"
+          },
+          "error": null,
+          "elapsed_time_s": 9.583398208022118,
+          "api_calls": 1,
+          "total_tokens": 1194,
+          "trace": [
+            {
+              "stage": "one_shot",
+              "offset_s": 0.00039358303183689713,
+              "latency_s": 9.582789791980758,
+              "prompt_tokens": 1159,
+              "completion_tokens": 35,
+              "total_tokens": 1194,
+              "success": true,
+              "output_data": {
+                "sentiment": "positive",
+                "urgency": "low",
+                "category": "delivery",
+                "reason": "on_time_delivery"
+              },
+              "error": null,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        "parallel": {
+          "success": true,
+          "analysis": {
+            "sentiment": "positive",
+            "urgency": "low",
+            "category": "delivery",
+            "reason": "on_time_delivery"
+          },
+          "error": null,
+          "elapsed_time_s": 3.8268017919617705,
+          "api_calls": 2,
+          "total_tokens": 1351,
+          "trace": [
+            {
+              "stage": "tone_urgency",
+              "offset_s": 0.005119332985486835,
+              "latency_s": 2.121222542016767,
+              "prompt_tokens": 481,
+              "completion_tokens": 15,
+              "total_tokens": 496,
+              "success": true,
+              "output_data": {
+                "sentiment": "positive",
+                "urgency": "low"
+              },
+              "error": null,
+              "finish_reason": "stop"
+            },
+            {
+              "stage": "category_reason",
+              "offset_s": 0.0019976249895989895,
+              "latency_s": 3.82447220798349,
+              "prompt_tokens": 836,
+              "completion_tokens": 19,
+              "total_tokens": 855,
+              "success": true,
+              "output_data": {
+                "category": "delivery",
+                "reason": "on_time_delivery"
+              },
+              "error": null,
+              "finish_reason": "stop"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "R02",
+      "text": "У нового рюкзака с первого дня заедает молния. Хочу заменить его.",
+      "expected": {
+        "category": "product",
+        "reason": "defect",
+        "sentiment": "negative",
+        "urgency": "medium"
+      },
+      "runs": {
+        "one_shot": {
+          "success": false,
+          "analysis": null,
+          "error": "one_shot: Ответ модели не соответствует JSON Schema",
+          "elapsed_time_s": 3.5835009579895996,
+          "api_calls": 1,
+          "total_tokens": 1201,
+          "trace": [
+            {
+              "stage": "one_shot",
+              "offset_s": 0.0015642080106772482,
+              "latency_s": 3.5818809169577435,
+              "prompt_tokens": 1166,
+              "completion_tokens": 35,
+              "total_tokens": 1201,
+              "success": false,
+              "output_data": null,
+              "error": "Ответ модели не соответствует JSON Schema",
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        "parallel": {
+          "success": false,
+          "analysis": null,
+          "error": "category_reason: Ответ модели не соответствует JSON Schema",
+          "elapsed_time_s": 2.528262584004551,
+          "api_calls": 2,
+          "total_tokens": 1365,
+          "trace": [
+            {
+              "stage": "tone_urgency",
+              "offset_s": 0.006027334020473063,
+              "latency_s": 0.7087607079884037,
+              "prompt_tokens": 488,
+              "completion_tokens": 15,
+              "total_tokens": 503,
+              "success": true,
+              "output_data": {
+                "sentiment": "negative",
+                "urgency": "medium"
+              },
+              "error": null,
+              "finish_reason": "stop"
+            },
+            {
+              "stage": "category_reason",
+              "offset_s": 0.0011333340080454946,
+              "latency_s": 2.526932333013974,
+              "prompt_tokens": 843,
+              "completion_tokens": 19,
+              "total_tokens": 862,
+              "success": false,
+              "output_data": null,
+              "error": "Ответ модели не соответствует JSON Schema",
+              "finish_reason": "stop"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "R03",
+      "text": "Коробка пришла вся мятая, дарить в ней было стыдно. Сам товар цел.",
+      "expected": {
+        "category": "packaging",
+        "reason": "damaged_packaging",
+        "sentiment": "negative",
+        "urgency": "low"
+      },
+      "runs": {
+        "one_shot": {
+          "success": true,
+          "analysis": {
+            "sentiment": "negative",
+            "urgency": "low",
+            "category": "packaging",
+            "reason": "damaged_packaging"
+          },
+          "error": null,
+          "elapsed_time_s": 3.8874756669974886,
+          "api_calls": 1,
+          "total_tokens": 1204,
+          "trace": [
+            {
+              "stage": "one_shot",
+              "offset_s": 0.001729791983962059,
+              "latency_s": 3.884655833011493,
+              "prompt_tokens": 1167,
+              "completion_tokens": 37,
+              "total_tokens": 1204,
+              "success": true,
+              "output_data": {
+                "sentiment": "negative",
+                "urgency": "low",
+                "category": "packaging",
+                "reason": "damaged_packaging"
+              },
+              "error": null,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        "parallel": {
+          "success": true,
+          "analysis": {
+            "sentiment": "negative",
+            "urgency": "low",
+            "category": "packaging",
+            "reason": "damaged_packaging"
+          },
+          "error": null,
+          "elapsed_time_s": 2.7346972919767722,
+          "api_calls": 2,
+          "total_tokens": 1369,
+          "trace": [
+            {
+              "stage": "category_reason",
+              "offset_s": 0.0016908749821595848,
+              "latency_s": 1.8988548340275884,
+              "prompt_tokens": 844,
+              "completion_tokens": 21,
+              "total_tokens": 865,
+              "success": true,
+              "output_data": {
+                "category": "packaging",
+                "reason": "damaged_packaging"
+              },
+              "error": null,
+              "finish_reason": "stop"
+            },
+            {
+              "stage": "tone_urgency",
+              "offset_s": 0.005337500013411045,
+              "latency_s": 2.7282417090027593,
+              "prompt_tokens": 489,
+              "completion_tokens": 15,
+              "total_tokens": 504,
+              "success": true,
+              "output_data": {
+                "sentiment": "negative",
+                "urgency": "low"
+              },
+              "error": null,
+              "finish_reason": "stop"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "R04",
+      "text": "За такую цену комплект просто отличный. Очень выгодная покупка.",
+      "expected": {
+        "category": "price",
+        "reason": "good_value",
+        "sentiment": "positive",
+        "urgency": "low"
+      },
+      "runs": {
+        "one_shot": {
+          "success": true,
+          "analysis": {
+            "sentiment": "positive",
+            "urgency": "low",
+            "category": "price",
+            "reason": "good_value"
+          },
+          "error": null,
+          "elapsed_time_s": 1.5547666249913163,
+          "api_calls": 1,
+          "total_tokens": 1191,
+          "trace": [
+            {
+              "stage": "one_shot",
+              "offset_s": 0.001322625030297786,
+              "latency_s": 1.553305166948121,
+              "prompt_tokens": 1157,
+              "completion_tokens": 34,
+              "total_tokens": 1191,
+              "success": true,
+              "output_data": {
+                "sentiment": "positive",
+                "urgency": "low",
+                "category": "price",
+                "reason": "good_value"
+              },
+              "error": null,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        "parallel": {
+          "success": true,
+          "analysis": {
+            "sentiment": "positive",
+            "urgency": "low",
+            "category": "price",
+            "reason": "good_value"
+          },
+          "error": null,
+          "elapsed_time_s": 1.734426207956858,
+          "api_calls": 2,
+          "total_tokens": 1346,
+          "trace": [
+            {
+              "stage": "tone_urgency",
+              "offset_s": 0.005942832969594747,
+              "latency_s": 0.7522314169909805,
+              "prompt_tokens": 479,
+              "completion_tokens": 15,
+              "total_tokens": 494,
+              "success": true,
+              "output_data": {
+                "sentiment": "positive",
+                "urgency": "low"
+              },
+              "error": null,
+              "finish_reason": "stop"
+            },
+            {
+              "stage": "category_reason",
+              "offset_s": 0.0007792499964125454,
+              "latency_s": 1.732948332966771,
+              "prompt_tokens": 834,
+              "completion_tokens": 18,
+              "total_tokens": 852,
+              "success": true,
+              "output_data": {
+                "category": "price",
+                "reason": "good_value"
+              },
+              "error": null,
+              "finish_reason": "stop"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "R05",
+      "text": "Возврат приняли, но деньги уже две недели не пришли. Прошу перечислить их до завтра.",
+      "expected": {
+        "category": "returns",
+        "reason": "refund_delay",
+        "sentiment": "negative",
+        "urgency": "high"
+      },
+      "runs": {
+        "one_shot": {
+          "success": true,
+          "analysis": {
+            "sentiment": "negative",
+            "urgency": "high",
+            "category": "returns",
+            "reason": "refund_delay"
+          },
+          "error": null,
+          "elapsed_time_s": 1.672665749967564,
+          "api_calls": 1,
+          "total_tokens": 1202,
+          "trace": [
+            {
+              "stage": "one_shot",
+              "offset_s": 0.0017700839671306312,
+              "latency_s": 1.670711165992543,
+              "prompt_tokens": 1168,
+              "completion_tokens": 34,
+              "total_tokens": 1202,
+              "success": true,
+              "output_data": {
+                "sentiment": "negative",
+                "urgency": "high",
+                "category": "returns",
+                "reason": "refund_delay"
+              },
+              "error": null,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        "parallel": {
+          "success": true,
+          "analysis": {
+            "sentiment": "negative",
+            "urgency": "high",
+            "category": "returns",
+            "reason": "refund_delay"
+          },
+          "error": null,
+          "elapsed_time_s": 1.7938360000262037,
+          "api_calls": 2,
+          "total_tokens": 1368,
+          "trace": [
+            {
+              "stage": "tone_urgency",
+              "offset_s": 0.006533999985549599,
+              "latency_s": 0.8545083330245689,
+              "prompt_tokens": 490,
+              "completion_tokens": 15,
+              "total_tokens": 505,
+              "success": true,
+              "output_data": {
+                "sentiment": "negative",
+                "urgency": "high"
+              },
+              "error": null,
+              "finish_reason": "stop"
+            },
+            {
+              "stage": "category_reason",
+              "offset_s": 0.002236999978777021,
+              "latency_s": 1.791261333040893,
+              "prompt_tokens": 845,
+              "completion_tokens": 18,
+              "total_tokens": 863,
+              "success": true,
+              "output_data": {
+                "category": "returns",
+                "reason": "refund_delay"
+              },
+              "error": null,
+              "finish_reason": "stop"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "R06",
+      "text": "Проблему уже решили, но оператор разговаривал со мной грубо. Больше к вам не обращусь.",
+      "expected": {
+        "category": "service",
+        "reason": "poor_service",
+        "sentiment": "negative",
+        "urgency": "low"
+      },
+      "runs": {
+        "one_shot": {
+          "success": true,
+          "analysis": {
+            "sentiment": "negative",
+            "urgency": "low",
+            "category": "service",
+            "reason": "poor_service"
+          },
+          "error": null,
+          "elapsed_time_s": 1.6138512080069631,
+          "api_calls": 1,
+          "total_tokens": 1207,
+          "trace": [
+            {
+              "stage": "one_shot",
+              "offset_s": 0.001240790996234864,
+              "latency_s": 1.61254562495742,
+              "prompt_tokens": 1172,
+              "completion_tokens": 35,
+              "total_tokens": 1207,
+              "success": true,
+              "output_data": {
+                "sentiment": "negative",
+                "urgency": "low",
+                "category": "service",
+                "reason": "poor_service"
+              },
+              "error": null,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        "parallel": {
+          "success": true,
+          "analysis": {
+            "sentiment": "negative",
+            "urgency": "low",
+            "category": "service",
+            "reason": "poor_service"
+          },
+          "error": null,
+          "elapsed_time_s": 1.7937514999648556,
+          "api_calls": 2,
+          "total_tokens": 1377,
+          "trace": [
+            {
+              "stage": "tone_urgency",
+              "offset_s": 0.005401582980994135,
+              "latency_s": 0.8142067089793272,
+              "prompt_tokens": 494,
+              "completion_tokens": 15,
+              "total_tokens": 509,
+              "success": true,
+              "output_data": {
+                "sentiment": "negative",
+                "urgency": "low"
+              },
+              "error": null,
+              "finish_reason": "stop"
+            },
+            {
+              "stage": "category_reason",
+              "offset_s": 0.0014732919516973197,
+              "latency_s": 1.7921319580054842,
+              "prompt_tokens": 849,
+              "completion_tokens": 19,
+              "total_tokens": 868,
+              "success": true,
+              "output_data": {
+                "category": "service",
+                "reason": "poor_service"
+              },
+              "error": null,
+              "finish_reason": "stop"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "R07",
+      "text": "Кроссовки удобные, но главный минус — их привезли на три дня позже обещанного.",
+      "expected": {
+        "category": "delivery",
+        "reason": "late_delivery",
+        "sentiment": "mixed",
+        "urgency": "low"
+      },
+      "runs": {
+        "one_shot": {
+          "success": true,
+          "analysis": {
+            "sentiment": "neutral",
+            "urgency": "low",
+            "category": "delivery",
+            "reason": "late_delivery"
+          },
+          "error": null,
+          "elapsed_time_s": 1.5644088329863735,
+          "api_calls": 1,
+          "total_tokens": 1203,
+          "trace": [
+            {
+              "stage": "one_shot",
+              "offset_s": 0.0006213330198079348,
+              "latency_s": 1.563720541947987,
+              "prompt_tokens": 1169,
+              "completion_tokens": 34,
+              "total_tokens": 1203,
+              "success": true,
+              "output_data": {
+                "sentiment": "neutral",
+                "urgency": "low",
+                "category": "delivery",
+                "reason": "late_delivery"
+              },
+              "error": null,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        "parallel": {
+          "success": true,
+          "analysis": {
+            "sentiment": "neutral",
+            "urgency": "low",
+            "category": "delivery",
+            "reason": "late_delivery"
+          },
+          "error": null,
+          "elapsed_time_s": 1.8005058339913376,
+          "api_calls": 2,
+          "total_tokens": 1370,
+          "trace": [
+            {
+              "stage": "tone_urgency",
+              "offset_s": 0.004199667018838227,
+              "latency_s": 0.8341677080024965,
+              "prompt_tokens": 491,
+              "completion_tokens": 15,
+              "total_tokens": 506,
+              "success": true,
+              "output_data": {
+                "sentiment": "neutral",
+                "urgency": "low"
+              },
+              "error": null,
+              "finish_reason": "stop"
+            },
+            {
+              "stage": "category_reason",
+              "offset_s": 0.0011625420302152634,
+              "latency_s": 1.7989419579971582,
+              "prompt_tokens": 846,
+              "completion_tokens": 18,
+              "total_tokens": 864,
+              "success": true,
+              "output_data": {
+                "category": "delivery",
+                "reason": "late_delivery"
+              },
+              "error": null,
+              "finish_reason": "stop"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "R08",
+      "text": "Просто образцовая доставка: срок вышел три дня назад, посылки всё ещё нет.",
+      "expected": {
+        "category": "delivery",
+        "reason": "order_not_received",
+        "sentiment": "negative",
+        "urgency": "medium"
+      },
+      "runs": {
+        "one_shot": {
+          "success": true,
+          "analysis": {
+            "sentiment": "negative",
+            "urgency": "high",
+            "category": "delivery",
+            "reason": "late_delivery"
+          },
+          "error": null,
+          "elapsed_time_s": 1.4708673750283197,
+          "api_calls": 1,
+          "total_tokens": 1198,
+          "trace": [
+            {
+              "stage": "one_shot",
+              "offset_s": 0.0011204580077901483,
+              "latency_s": 1.4697010000236332,
+              "prompt_tokens": 1164,
+              "completion_tokens": 34,
+              "total_tokens": 1198,
+              "success": true,
+              "output_data": {
+                "sentiment": "negative",
+                "urgency": "high",
+                "category": "delivery",
+                "reason": "late_delivery"
+              },
+              "error": null,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        "parallel": {
+          "success": true,
+          "analysis": {
+            "sentiment": "negative",
+            "urgency": "medium",
+            "category": "delivery",
+            "reason": "order_not_received"
+          },
+          "error": null,
+          "elapsed_time_s": 1.591616416000761,
+          "api_calls": 2,
+          "total_tokens": 1361,
+          "trace": [
+            {
+              "stage": "tone_urgency",
+              "offset_s": 0.004901832959149033,
+              "latency_s": 0.7116719580371864,
+              "prompt_tokens": 486,
+              "completion_tokens": 15,
+              "total_tokens": 501,
+              "success": true,
+              "output_data": {
+                "sentiment": "negative",
+                "urgency": "medium"
+              },
+              "error": null,
+              "finish_reason": "stop"
+            },
+            {
+              "stage": "category_reason",
+              "offset_s": 0.0009180409833788872,
+              "latency_s": 1.590352458995767,
+              "prompt_tokens": 841,
+              "completion_tokens": 19,
+              "total_tokens": 860,
+              "success": true,
+              "output_data": {
+                "category": "delivery",
+                "reason": "order_not_received"
+              },
+              "error": null,
+              "finish_reason": "stop"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "R09",
+      "text": "При первом включении новый чайник заискрил и пошёл дым. Это опасно!",
+      "expected": {
+        "category": "product",
+        "reason": "defect",
+        "sentiment": "negative",
+        "urgency": "high"
+      },
+      "runs": {
+        "one_shot": {
+          "success": false,
+          "analysis": null,
+          "error": "one_shot: Ответ модели не соответствует JSON Schema",
+          "elapsed_time_s": 1.620982708001975,
+          "api_calls": 1,
+          "total_tokens": 1202,
+          "trace": [
+            {
+              "stage": "one_shot",
+              "offset_s": 0.0012536669964902103,
+              "latency_s": 1.619679833005648,
+              "prompt_tokens": 1167,
+              "completion_tokens": 35,
+              "total_tokens": 1202,
+              "success": false,
+              "output_data": null,
+              "error": "Ответ модели не соответствует JSON Schema",
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        "parallel": {
+          "success": false,
+          "analysis": null,
+          "error": "category_reason: Ответ модели не соответствует JSON Schema",
+          "elapsed_time_s": 1.8266617499757558,
+          "api_calls": 2,
+          "total_tokens": 1367,
+          "trace": [
+            {
+              "stage": "tone_urgency",
+              "offset_s": 0.005013457965105772,
+              "latency_s": 0.8258490420412272,
+              "prompt_tokens": 489,
+              "completion_tokens": 15,
+              "total_tokens": 504,
+              "success": true,
+              "output_data": {
+                "sentiment": "negative",
+                "urgency": "high"
+              },
+              "error": null,
+              "finish_reason": "stop"
+            },
+            {
+              "stage": "category_reason",
+              "offset_s": 0.0010099579812958837,
+              "latency_s": 1.8254684580024332,
+              "prompt_tokens": 844,
+              "completion_tokens": 19,
+              "total_tokens": 863,
+              "success": false,
+              "output_data": null,
+              "error": "Ответ модели не соответствует JSON Schema",
+              "finish_reason": "stop"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "R10",
+      "text": "В целом всё отлично!",
+      "expected": {
+        "category": "other",
+        "reason": "unspecified",
+        "sentiment": "positive",
+        "urgency": "low"
+      },
+      "runs": {
+        "one_shot": {
+          "success": true,
+          "analysis": {
+            "sentiment": "positive",
+            "urgency": "low",
+            "category": "other",
+            "reason": "unspecified"
+          },
+          "error": null,
+          "elapsed_time_s": 1.4288540410343558,
+          "api_calls": 1,
+          "total_tokens": 1180,
+          "trace": [
+            {
+              "stage": "one_shot",
+              "offset_s": 0.0010777910356409848,
+              "latency_s": 1.4276995839900337,
+              "prompt_tokens": 1146,
+              "completion_tokens": 34,
+              "total_tokens": 1180,
+              "success": true,
+              "output_data": {
+                "sentiment": "positive",
+                "urgency": "low",
+                "category": "other",
+                "reason": "unspecified"
+              },
+              "error": null,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        "parallel": {
+          "success": true,
+          "analysis": {
+            "sentiment": "positive",
+            "urgency": "low",
+            "category": "other",
+            "reason": "unspecified"
+          },
+          "error": null,
+          "elapsed_time_s": 1.4483004579669796,
+          "api_calls": 2,
+          "total_tokens": 1324,
+          "trace": [
+            {
+              "stage": "category_reason",
+              "offset_s": 0.0012145409709773958,
+              "latency_s": 0.7923426670022309,
+              "prompt_tokens": 823,
+              "completion_tokens": 18,
+              "total_tokens": 841,
+              "success": true,
+              "output_data": {
+                "category": "other",
+                "reason": "unspecified"
+              },
+              "error": null,
+              "finish_reason": "stop"
+            },
+            {
+              "stage": "tone_urgency",
+              "offset_s": 0.006339249957818538,
+              "latency_s": 1.4416910409927368,
+              "prompt_tokens": 468,
+              "completion_tokens": 15,
+              "total_tokens": 483,
+              "success": true,
+              "output_data": {
+                "sentiment": "positive",
+                "urgency": "low"
+              },
+              "error": null,
+              "finish_reason": "stop"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "R11",
+      "text": "Оформил возврат через личный кабинет. Заявку приняли.",
+      "expected": {
+        "category": "returns",
+        "reason": "return_process",
+        "sentiment": "neutral",
+        "urgency": "low"
+      },
+      "runs": {
+        "one_shot": {
+          "success": false,
+          "analysis": null,
+          "error": "one_shot: Ответ модели не соответствует JSON Schema",
+          "elapsed_time_s": 1.496122375014238,
+          "api_calls": 1,
+          "total_tokens": 1197,
+          "trace": [
+            {
+              "stage": "one_shot",
+              "offset_s": 0.0010871250415220857,
+              "latency_s": 1.4949634579825215,
+              "prompt_tokens": 1162,
+              "completion_tokens": 35,
+              "total_tokens": 1197,
+              "success": false,
+              "output_data": null,
+              "error": "Ответ модели не соответствует JSON Schema",
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        "parallel": {
+          "success": true,
+          "analysis": {
+            "sentiment": "neutral",
+            "urgency": "low",
+            "category": "returns",
+            "reason": "return_process"
+          },
+          "error": null,
+          "elapsed_time_s": 1.5295615840004757,
+          "api_calls": 2,
+          "total_tokens": 1356,
+          "trace": [
+            {
+              "stage": "tone_urgency",
+              "offset_s": 0.004755709029268473,
+              "latency_s": 0.7006438749958761,
+              "prompt_tokens": 484,
+              "completion_tokens": 15,
+              "total_tokens": 499,
+              "success": true,
+              "output_data": {
+                "sentiment": "neutral",
+                "urgency": "low"
+              },
+              "error": null,
+              "finish_reason": "stop"
+            },
+            {
+              "stage": "category_reason",
+              "offset_s": 0.0011374590103514493,
+              "latency_s": 1.5281599999871105,
+              "prompt_tokens": 839,
+              "completion_tokens": 18,
+              "total_tokens": 857,
+              "success": true,
+              "output_data": {
+                "category": "returns",
+                "reason": "return_process"
+              },
+              "error": null,
+              "finish_reason": "stop"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "R12",
+      "text": "Ассортимент магазина разочаровал: в каталоге всего два варианта расцветки.",
+      "expected": {
+        "category": "other",
+        "reason": "other_reason",
+        "sentiment": "negative",
+        "urgency": "low"
+      },
+      "runs": {
+        "one_shot": {
+          "success": true,
+          "analysis": {
+            "sentiment": "negative",
+            "urgency": "low",
+            "category": "product",
+            "reason": "item_mismatch"
+          },
+          "error": null,
+          "elapsed_time_s": 1.5977550410316326,
+          "api_calls": 1,
+          "total_tokens": 1202,
+          "trace": [
+            {
+              "stage": "one_shot",
+              "offset_s": 0.0010936660110019147,
+              "latency_s": 1.5965905420016497,
+              "prompt_tokens": 1167,
+              "completion_tokens": 35,
+              "total_tokens": 1202,
+              "success": true,
+              "output_data": {
+                "sentiment": "negative",
+                "urgency": "low",
+                "category": "product",
+                "reason": "item_mismatch"
+              },
+              "error": null,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        "parallel": {
+          "success": true,
+          "analysis": {
+            "sentiment": "negative",
+            "urgency": "low",
+            "category": "other",
+            "reason": "unspecified"
+          },
+          "error": null,
+          "elapsed_time_s": 1.7735725839738734,
+          "api_calls": 2,
+          "total_tokens": 1366,
+          "trace": [
+            {
+              "stage": "tone_urgency",
+              "offset_s": 0.004879999964032322,
+              "latency_s": 0.8221165420254692,
+              "prompt_tokens": 489,
+              "completion_tokens": 15,
+              "total_tokens": 504,
+              "success": true,
+              "output_data": {
+                "sentiment": "negative",
+                "urgency": "low"
+              },
+              "error": null,
+              "finish_reason": "stop"
+            },
+            {
+              "stage": "category_reason",
+              "offset_s": 0.0011608339846134186,
+              "latency_s": 1.7722310830140486,
+              "prompt_tokens": 844,
+              "completion_tokens": 18,
+              "total_tokens": 862,
+              "success": true,
+              "output_data": {
+                "category": "other",
+                "reason": "unspecified"
+              },
+              "error": null,
+              "finish_reason": "stop"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
