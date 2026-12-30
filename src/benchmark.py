@@ -63,11 +63,16 @@ async def run_benchmark(analyzer: ReviewAnalyzer, output: Path) -> int:
     report = {
         "provider": analyzer.provider,
         "model": analyzer.model,
-        "json_mode": analyzer.use_json_mode,
+        "generation_mode": analyzer.generation_mode,
         "started_at": started.isoformat(),
         "summary": summary,
         "cases": rows,
     }
+    save_report(report, output)
+    return 0 if all(metrics["success_rate"] > 0 for metrics in summary.values()) else 1
+
+
+def save_report(report: dict, output: Path, *, display_summary: dict | None = None) -> None:
     output.parent.mkdir(parents=True, exist_ok=True)
     report_file = NamedTemporaryFile(mode="w", encoding="utf-8", dir=output.parent, delete=False)
     temporary_path = Path(report_file.name)
@@ -79,9 +84,9 @@ async def run_benchmark(analyzer: ReviewAnalyzer, output: Path) -> int:
     finally:
         temporary_path.unlink(missing_ok=True)
 
-    print(pd.DataFrame(summary).round(3).to_string(na_rep="н/д"))
+    table = report["summary"] if display_summary is None else display_summary
+    print(pd.DataFrame(table).round(3).to_string(na_rep="н/д"))
     print(f"\nРезультаты сохранены в {output}")
-    return 0 if all(metrics["success_rate"] > 0 for metrics in summary.values()) else 1
 
 
 async def main() -> int:

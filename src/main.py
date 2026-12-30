@@ -40,7 +40,13 @@ async def main() -> int:
                 details["matches_expected"] = run.matches_expected(case["expected"])
             runs[workflow] = details
 
-    result = {"provider": analyzer.provider, "model": analyzer.model, **case, "runs": runs}
+    result = {
+        "provider": analyzer.provider,
+        "model": analyzer.model,
+        "generation_mode": analyzer.generation_mode,
+        **case,
+        "runs": runs,
+    }
     print(json.dumps(result, ensure_ascii=False, indent=2))
     return 0 if all(run["success"] for run in runs.values()) else 1
 

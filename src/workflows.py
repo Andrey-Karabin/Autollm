@@ -11,10 +11,7 @@ from typing import Literal, Self
 from openai import APIConnectionError, APIError, APIStatusError, APITimeoutError, AsyncOpenAI
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, model_validator
 
-from config import load_config
-
-# Поставьте False, если модель не поддерживает JSON mode.
-USE_JSON_MODE = True
+from config import GENERATION_MODE, MAX_TOKENS, TEMPERATURE, GENERATION_MODES, load_config
 
 Category = Literal["product", "delivery", "packaging", "price", "service", "returns", "other"]
 Reason = Literal[
@@ -37,9 +34,9 @@ REASONS_BY_CATEGORY: dict[Category, dict[Reason, str]] = {
         "item_mismatch": "товар отличается от описания или заказанной позиции",
     },
     "delivery": {
-        "late_delivery": "заказ доставлен с опозданием или задержка подтверждена магазином",
-        "order_not_received": "заказ ещё не получен при истёкшем сроке или отметке о доставке",
-        "on_time_delivery": "доставили быстро, вовремя или раньше срока",
+        "late_delivery": "покупатель уже получил заказ, но позже обещанного срока",
+        "order_not_received": "покупатель ещё не получил заказ, хотя срок доставки истёк или заказ отмечен как доставленный",
+        "on_time_delivery": "покупатель получил заказ вовремя или раньше обещанного срока",
     },
     "packaging": {
         "damaged_packaging": "упаковка повреждена",
@@ -108,7 +105,10 @@ CATEGORY_REASON_TASK = """Определи категорию и причину.
 При равной значимости бери первую содержательно упомянутую. Если ни одна тема не подходит или
 тема не указана, выбери other. Причина уточняет, что именно отметил покупатель по выбранной теме.
 Выбирай из справочника ниже. Если причиной явно назван более конкретный вариант, используй его.
-Ключи справочника — категории. Метки из раздела «для любой категории» также допустимы."""
+Ключи справочника — категории. Метки из раздела «для любой категории» также допустимы.
+Для delivery сначала определи, получил ли покупатель заказ. При просрочке различай два случая:
+«Посылку жду с понедельника, до сих пор не привезли» → order_not_received.
+«Посылку ждал в понедельник, привезли в среду» → late_delivery."""
 CATEGORY_REASON_TASK += "\n" + json.dumps(
     {**REASONS_BY_CATEGORY, "для любой категории": COMMON_REASONS},
     ensure_ascii=False,
@@ -134,6 +134,9 @@ REVIEW_DETAILS_TASK = """В summary кратко передай смысл от�
 @dataclass
 class StepLog:
     stage: str
+    generation_mode: str
+    json_valid: bool | None
+    pydantic_valid: bool | None
     offset_s: float
     latency_s: float
     prompt_tokens: int | None
@@ -195,6 +198,11 @@ class ModelResponseError(ValueError):
     pass
 
 
+def reject_non_json_number(value: str):
+    # json.loads по умолчанию допускает NaN и Infinity.
+    raise json.JSONDecodeError("Недопустимое число", value, 0)
+
+
 def describe_error(exc: Exception, provider: str = "LLM") -> str:
     if isinstance(exc, APITimeoutError):
         return f"Тайм-аут запроса к {provider}"
@@ -211,10 +219,10 @@ def describe_error(exc: Exception, provider: str = "LLM") -> str:
             429: "превышен лимит запросов",
         }
         return f"{provider} HTTP {status}: {details.get(status, type(exc).__name__)}"
+    if isinstance(exc, json.JSONDecodeError):
+        return "Модель вернула некорректный JSON"
     if isinstance(exc, ValidationError):
         errors = exc.errors(include_url=False, include_context=False, include_input=False)
-        if any(error["type"] == "json_invalid" for error in errors):
-            return "Модель вернула некорректный JSON"
         if any(error["type"] == "value_error" for error in errors):
             return "Причина не соответствует категории"
         return "Ответ модели не соответствует JSON Schema"
@@ -225,12 +233,19 @@ def describe_error(exc: Exception, provider: str = "LLM") -> str:
 
 class ReviewAnalyzer:
     def __init__(
-        self, client: AsyncOpenAI, model: str, *, provider: str, use_json_mode: bool = True,
+        self, client: AsyncOpenAI, model: str, *, provider: str,
+        generation_mode: str = GENERATION_MODE,
+        temperature: float = TEMPERATURE,
+        max_tokens: int = MAX_TOKENS,
     ):
+        if generation_mode not in GENERATION_MODES:
+            raise ValueError(f"Неизвестный режим генерации: {generation_mode}")
         self.client = client
         self.model = model
         self.provider = provider
-        self.use_json_mode = use_json_mode
+        self.generation_mode = generation_mode
+        self.temperature = temperature
+        self.max_tokens = max_tokens
         self.request_gate = asyncio.Semaphore(3)
 
     # Запрос к модели и проверка JSON.
@@ -243,23 +258,40 @@ class ReviewAnalyzer:
         ctx: RunContext,
         stage: str,
     ) -> Result:
-        schema_text = json.dumps(schema.model_json_schema(), ensure_ascii=False)
+        json_schema = schema.model_json_schema()
+        schema_text = json.dumps(json_schema, ensure_ascii=False)
         messages = [
             {"role": "system", "content": f"{COMMON_RULES}\n{instruction}\nJSON Schema: {schema_text}"},
             {"role": "user", "content": json.dumps({"review": text}, ensure_ascii=False)},
         ]
-        options = {"response_format": {"type": "json_object"}} if self.use_json_mode else {}
+        if self.generation_mode == "prompt":
+            options = {}
+        elif self.generation_mode == "json_mode":
+            options = {"response_format": {"type": "json_object"}}
+        elif self.generation_mode == "json_schema":
+            options = {
+                "response_format": {
+                    "type": "json_schema",
+                    "json_schema": {"name": schema.__name__, "strict": True, "schema": json_schema},
+                }
+            }
+
+        if self.provider == "openrouter" and self.generation_mode != "prompt":
+            options["extra_body"] = {"provider": {"require_parameters": True}}
 
         async with self.request_gate:
             started = time.perf_counter()
             usage = None
             parsed = None
+            json_valid = pydantic_valid = None
             error = None
             finish_reason = None
             try:
                 response = await self.client.chat.completions.create(
-                    model=self.model, messages=messages, temperature=0, max_tokens=1000, **options
+                    model=self.model, messages=messages,
+                    temperature=self.temperature, max_tokens=self.max_tokens, **options
                 )
+                json_valid = pydantic_valid = False
                 usage = getattr(response, "usage", None)
                 choices = getattr(response, "choices", None)
                 choice = choices[0] if choices else None
@@ -269,7 +301,13 @@ class ReviewAnalyzer:
                 raw = choice.message.content if choice else None
                 if not isinstance(raw, str) or not raw.strip():
                     raise ModelResponseError("Модель вернула пустой ответ")
-                parsed = schema.model_validate_json(raw)
+                try:
+                    obj = json.loads(raw, parse_constant=reject_non_json_number)
+                except json.JSONDecodeError as exc:
+                    raise ModelResponseError(describe_error(exc)) from exc
+                json_valid = True
+                parsed = schema.model_validate(obj)
+                pydantic_valid = True
                 return parsed
             except (APIError, ValidationError, ModelResponseError) as exc:
                 error = describe_error(exc, self.provider)
@@ -282,6 +320,9 @@ class ReviewAnalyzer:
                     total_tokens = prompt_tokens + completion_tokens
                 ctx.trace.append(StepLog(
                     stage=stage,
+                    generation_mode=self.generation_mode,
+                    json_valid=json_valid,
+                    pydantic_valid=pydantic_valid,
                     offset_s=started - ctx.start_s,
                     latency_s=time.perf_counter() - started,
                     prompt_tokens=prompt_tokens,
@@ -349,4 +390,7 @@ def create_analyzer() -> ReviewAnalyzer:
         timeout=120 if config.provider == "ollama" else 60,
         max_retries=0,
     )
-    return ReviewAnalyzer(client, config.model, provider=config.provider, use_json_mode=USE_JSON_MODE)
+    return ReviewAnalyzer(
+        client, config.model, provider=config.provider, generation_mode=config.generation_mode,
+        temperature=config.temperature, max_tokens=config.max_tokens,
+    )

@@ -1,0 +1,1975 @@
+{
+  "provider": "ollama",
+  "model": "qwen2.5:3b",
+  "workflow": "one_shot",
+  "generation_modes": [
+    "prompt",
+    "json_mode",
+    "json_schema"
+  ],
+  "temperature": 0,
+  "max_tokens": 1000,
+  "started_at": "2026-12-30T19:16:52.873665+00:00",
+  "summary": {
+    "prompt": {
+      "responses": 15,
+      "api_errors": 0,
+      "json_valid_count": 15,
+      "json_valid_rate": 1.0,
+      "pydantic_valid_count": 10,
+      "pydantic_valid_rate": 0.6666666666666666,
+      "total_cases": 15,
+      "successful_cases": 10,
+      "success_rate": 0.6666666666666666,
+      "category_accuracy": 0.5333333333333333,
+      "reason_accuracy": 0.5333333333333333,
+      "sentiment_accuracy": 0.6,
+      "urgency_accuracy": 0.6666666666666666,
+      "product_name_accuracy": 0.6,
+      "order_id_accuracy": 0.6666666666666666,
+      "full_exact_match_rate": 0.3333333333333333,
+      "mean_elapsed_time_s": 3.2159765999337346,
+      "mean_calls": 1,
+      "mean_tokens_per_case": 1654.8666666666666
+    },
+    "json_mode": {
+      "responses": 15,
+      "api_errors": 0,
+      "json_valid_count": 15,
+      "json_valid_rate": 1.0,
+      "pydantic_valid_count": 10,
+      "pydantic_valid_rate": 0.6666666666666666,
+      "total_cases": 15,
+      "successful_cases": 10,
+      "success_rate": 0.6666666666666666,
+      "category_accuracy": 0.5333333333333333,
+      "reason_accuracy": 0.5333333333333333,
+      "sentiment_accuracy": 0.6,
+      "urgency_accuracy": 0.6666666666666666,
+      "product_name_accuracy": 0.6,
+      "order_id_accuracy": 0.6666666666666666,
+      "full_exact_match_rate": 0.3333333333333333,
+      "mean_elapsed_time_s": 3.183003266811526,
+      "mean_calls": 1,
+      "mean_tokens_per_case": 1654.8666666666666
+    },
+    "json_schema": {
+      "responses": 15,
+      "api_errors": 0,
+      "json_valid_count": 15,
+      "json_valid_rate": 1.0,
+      "pydantic_valid_count": 15,
+      "pydantic_valid_rate": 1.0,
+      "total_cases": 15,
+      "successful_cases": 15,
+      "success_rate": 1.0,
+      "category_accuracy": 0.8666666666666667,
+      "reason_accuracy": 0.8666666666666667,
+      "sentiment_accuracy": 0.9333333333333333,
+      "urgency_accuracy": 0.8,
+      "product_name_accuracy": 0.9333333333333333,
+      "order_id_accuracy": 1,
+      "full_exact_match_rate": 0.4666666666666667,
+      "mean_elapsed_time_s": 3.2244899583902833,
+      "mean_calls": 1,
+      "mean_tokens_per_case": 1654.4666666666667
+    }
+  },
+  "cases": [
+    {
+      "id": "R01",
+      "text": "Доставили на день раньше обещанного. Очень доволен скоростью!",
+      "expected": {
+        "category": "delivery",
+        "reason": "on_time_delivery",
+        "sentiment": "positive",
+        "urgency": "low",
+        "product_name": null,
+        "order_id": null
+      },
+      "runs": {
+        "prompt": {
+          "success": true,
+          "analysis": {
+            "summary": "Покупатель получил заказ на день раньше и доволен скоростью доставки.",
+            "product_name": null,
+            "order_id": null,
+            "sentiment": "positive",
+            "urgency": "low",
+            "category": "delivery",
+            "reason": "on_time_delivery"
+          },
+          "error": null,
+          "elapsed_time_s": 2.980177375022322,
+          "api_calls": 1,
+          "total_tokens": 1642,
+          "trace": [
+            {
+              "stage": "one_shot",
+              "generation_mode": "prompt",
+              "json_valid": true,
+              "pydantic_valid": true,
+              "offset_s": 0.0025154590257443488,
+              "latency_s": 2.9774849159875885,
+              "prompt_tokens": 1569,
+              "completion_tokens": 73,
+              "total_tokens": 1642,
+              "success": true,
+              "output_data": {
+                "summary": "Покупатель получил заказ на день раньше и доволен скоростью доставки.",
+                "product_name": null,
+                "order_id": null,
+                "sentiment": "positive",
+                "urgency": "low",
+                "category": "delivery",
+                "reason": "on_time_delivery"
+              },
+              "error": null,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        "json_mode": {
+          "success": true,
+          "analysis": {
+            "summary": "Покупатель получил заказ на день раньше и доволен скоростью доставки.",
+            "product_name": null,
+            "order_id": null,
+            "sentiment": "positive",
+            "urgency": "low",
+            "category": "delivery",
+            "reason": "on_time_delivery"
+          },
+          "error": null,
+          "elapsed_time_s": 2.8319092910387553,
+          "api_calls": 1,
+          "total_tokens": 1642,
+          "trace": [
+            {
+              "stage": "one_shot",
+              "generation_mode": "json_mode",
+              "json_valid": true,
+              "pydantic_valid": true,
+              "offset_s": 0.0017093330388888717,
+              "latency_s": 2.8299742919625714,
+              "prompt_tokens": 1569,
+              "completion_tokens": 73,
+              "total_tokens": 1642,
+              "success": true,
+              "output_data": {
+                "summary": "Покупатель получил заказ на день раньше и доволен скоростью доставки.",
+                "product_name": null,
+                "order_id": null,
+                "sentiment": "positive",
+                "urgency": "low",
+                "category": "delivery",
+                "reason": "on_time_delivery"
+              },
+              "error": null,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        "json_schema": {
+          "success": true,
+          "analysis": {
+            "summary": "Покупатель получил заказ на день раньше и доволен скоростью доставки.",
+            "product_name": null,
+            "order_id": null,
+            "sentiment": "positive",
+            "urgency": "low",
+            "category": "delivery",
+            "reason": "on_time_delivery"
+          },
+          "error": null,
+          "elapsed_time_s": 2.829730708966963,
+          "api_calls": 1,
+          "total_tokens": 1642,
+          "trace": [
+            {
+              "stage": "one_shot",
+              "generation_mode": "json_schema",
+              "json_valid": true,
+              "pydantic_valid": true,
+              "offset_s": 0.001477458979934454,
+              "latency_s": 2.827940249990206,
+              "prompt_tokens": 1569,
+              "completion_tokens": 73,
+              "total_tokens": 1642,
+              "success": true,
+              "output_data": {
+                "summary": "Покупатель получил заказ на день раньше и доволен скоростью доставки.",
+                "product_name": null,
+                "order_id": null,
+                "sentiment": "positive",
+                "urgency": "low",
+                "category": "delivery",
+                "reason": "on_time_delivery"
+              },
+              "error": null,
+              "finish_reason": "stop"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "R02",
+      "text": "У нового рюкзака с первого дня заедает молния. Хочу заменить его.",
+      "expected": {
+        "category": "product",
+        "reason": "defect",
+        "sentiment": "negative",
+        "urgency": "medium",
+        "product_name": "рюкзак",
+        "order_id": null
+      },
+      "runs": {
+        "json_mode": {
+          "success": false,
+          "analysis": null,
+          "error": "one_shot: Ответ модели не соответствует JSON Schema",
+          "elapsed_time_s": 3.537148499977775,
+          "api_calls": 1,
+          "total_tokens": 1664,
+          "trace": [
+            {
+              "stage": "one_shot",
+              "generation_mode": "json_mode",
+              "json_valid": true,
+              "pydantic_valid": false,
+              "offset_s": 0.0014282920164987445,
+              "latency_s": 3.5354768749675713,
+              "prompt_tokens": 1576,
+              "completion_tokens": 88,
+              "total_tokens": 1664,
+              "success": false,
+              "output_data": null,
+              "error": "Ответ модели не соответствует JSON Schema",
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        "json_schema": {
+          "success": true,
+          "analysis": {
+            "summary": "Покупатель столкнулся с браком в молнии нового рюкзака и хочет заменить его.",
+            "product_name": "рюкзак",
+            "order_id": null,
+            "sentiment": "negative",
+            "urgency": "low",
+            "category": "product",
+            "reason": "defect"
+          },
+          "error": null,
+          "elapsed_time_s": 3.432662791979965,
+          "api_calls": 1,
+          "total_tokens": 1663,
+          "trace": [
+            {
+              "stage": "one_shot",
+              "generation_mode": "json_schema",
+              "json_valid": true,
+              "pydantic_valid": true,
+              "offset_s": 0.0014656669809482992,
+              "latency_s": 3.431028791994322,
+              "prompt_tokens": 1576,
+              "completion_tokens": 87,
+              "total_tokens": 1663,
+              "success": true,
+              "output_data": {
+                "summary": "Покупатель столкнулся с браком в молнии нового рюкзака и хочет заменить его.",
+                "product_name": "рюкзак",
+                "order_id": null,
+                "sentiment": "negative",
+                "urgency": "low",
+                "category": "product",
+                "reason": "defect"
+              },
+              "error": null,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        "prompt": {
+          "success": false,
+          "analysis": null,
+          "error": "one_shot: Ответ модели не соответствует JSON Schema",
+          "elapsed_time_s": 3.402930124953855,
+          "api_calls": 1,
+          "total_tokens": 1664,
+          "trace": [
+            {
+              "stage": "one_shot",
+              "generation_mode": "prompt",
+              "json_valid": true,
+              "pydantic_valid": false,
+              "offset_s": 0.0011326659587211907,
+              "latency_s": 3.4016888340120204,
+              "prompt_tokens": 1576,
+              "completion_tokens": 88,
+              "total_tokens": 1664,
+              "success": false,
+              "output_data": null,
+              "error": "Ответ модели не соответствует JSON Schema",
+              "finish_reason": "stop"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "R03",
+      "text": "Коробка пришла вся мятая, дарить в ней было стыдно. Сам товар цел.",
+      "expected": {
+        "category": "packaging",
+        "reason": "damaged_packaging",
+        "sentiment": "negative",
+        "urgency": "low",
+        "product_name": null,
+        "order_id": null
+      },
+      "runs": {
+        "json_schema": {
+          "success": true,
+          "analysis": {
+            "summary": "Товар цел, но коробка повреждена при доставке.",
+            "product_name": null,
+            "order_id": null,
+            "sentiment": "negative",
+            "urgency": "low",
+            "category": "packaging",
+            "reason": "damaged_packaging"
+          },
+          "error": null,
+          "elapsed_time_s": 3.1165818750159815,
+          "api_calls": 1,
+          "total_tokens": 1651,
+          "trace": [
+            {
+              "stage": "one_shot",
+              "generation_mode": "json_schema",
+              "json_valid": true,
+              "pydantic_valid": true,
+              "offset_s": 0.0011322919744998217,
+              "latency_s": 3.115184708032757,
+              "prompt_tokens": 1577,
+              "completion_tokens": 74,
+              "total_tokens": 1651,
+              "success": true,
+              "output_data": {
+                "summary": "Товар цел, но коробка повреждена при доставке.",
+                "product_name": null,
+                "order_id": null,
+                "sentiment": "negative",
+                "urgency": "low",
+                "category": "packaging",
+                "reason": "damaged_packaging"
+              },
+              "error": null,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        "prompt": {
+          "success": true,
+          "analysis": {
+            "summary": "Товар цел, но коробка повреждена при доставке.",
+            "product_name": null,
+            "order_id": null,
+            "sentiment": "negative",
+            "urgency": "low",
+            "category": "packaging",
+            "reason": "damaged_packaging"
+          },
+          "error": null,
+          "elapsed_time_s": 2.9013609999674372,
+          "api_calls": 1,
+          "total_tokens": 1651,
+          "trace": [
+            {
+              "stage": "one_shot",
+              "generation_mode": "prompt",
+              "json_valid": true,
+              "pydantic_valid": true,
+              "offset_s": 0.0012398330145515501,
+              "latency_s": 2.8999141669482924,
+              "prompt_tokens": 1577,
+              "completion_tokens": 74,
+              "total_tokens": 1651,
+              "success": true,
+              "output_data": {
+                "summary": "Товар цел, но коробка повреждена при доставке.",
+                "product_name": null,
+                "order_id": null,
+                "sentiment": "negative",
+                "urgency": "low",
+                "category": "packaging",
+                "reason": "damaged_packaging"
+              },
+              "error": null,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        "json_mode": {
+          "success": true,
+          "analysis": {
+            "summary": "Товар цел, но коробка повреждена при доставке.",
+            "product_name": null,
+            "order_id": null,
+            "sentiment": "negative",
+            "urgency": "low",
+            "category": "packaging",
+            "reason": "damaged_packaging"
+          },
+          "error": null,
+          "elapsed_time_s": 2.8914782499778084,
+          "api_calls": 1,
+          "total_tokens": 1651,
+          "trace": [
+            {
+              "stage": "one_shot",
+              "generation_mode": "json_mode",
+              "json_valid": true,
+              "pydantic_valid": true,
+              "offset_s": 0.001975041988771409,
+              "latency_s": 2.889387250004802,
+              "prompt_tokens": 1577,
+              "completion_tokens": 74,
+              "total_tokens": 1651,
+              "success": true,
+              "output_data": {
+                "summary": "Товар цел, но коробка повреждена при доставке.",
+                "product_name": null,
+                "order_id": null,
+                "sentiment": "negative",
+                "urgency": "low",
+                "category": "packaging",
+                "reason": "damaged_packaging"
+              },
+              "error": null,
+              "finish_reason": "stop"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "R04",
+      "text": "За такую цену комплект просто отличный. Очень выгодная покупка.",
+      "expected": {
+        "category": "price",
+        "reason": "good_value",
+        "sentiment": "positive",
+        "urgency": "low",
+        "product_name": null,
+        "order_id": null
+      },
+      "runs": {
+        "prompt": {
+          "success": true,
+          "analysis": {
+            "summary": "Отзыв о выгодной покупке с хорошим качеством товара.",
+            "product_name": "товар",
+            "order_id": null,
+            "sentiment": "positive",
+            "urgency": "low",
+            "category": "price",
+            "reason": "good_value"
+          },
+          "error": null,
+          "elapsed_time_s": 2.8810046250000596,
+          "api_calls": 1,
+          "total_tokens": 1638,
+          "trace": [
+            {
+              "stage": "one_shot",
+              "generation_mode": "prompt",
+              "json_valid": true,
+              "pydantic_valid": true,
+              "offset_s": 0.0017262499895878136,
+              "latency_s": 2.8791495830519125,
+              "prompt_tokens": 1567,
+              "completion_tokens": 71,
+              "total_tokens": 1638,
+              "success": true,
+              "output_data": {
+                "summary": "Отзыв о выгодной покупке с хорошим качеством товара.",
+                "product_name": "товар",
+                "order_id": null,
+                "sentiment": "positive",
+                "urgency": "low",
+                "category": "price",
+                "reason": "good_value"
+              },
+              "error": null,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        "json_mode": {
+          "success": true,
+          "analysis": {
+            "summary": "Отзыв о выгодной покупке с хорошим качеством товара.",
+            "product_name": "товар",
+            "order_id": null,
+            "sentiment": "positive",
+            "urgency": "low",
+            "category": "price",
+            "reason": "good_value"
+          },
+          "error": null,
+          "elapsed_time_s": 2.7499197920551524,
+          "api_calls": 1,
+          "total_tokens": 1638,
+          "trace": [
+            {
+              "stage": "one_shot",
+              "generation_mode": "json_mode",
+              "json_valid": true,
+              "pydantic_valid": true,
+              "offset_s": 0.0014227080391719937,
+              "latency_s": 2.7483378750039265,
+              "prompt_tokens": 1567,
+              "completion_tokens": 71,
+              "total_tokens": 1638,
+              "success": true,
+              "output_data": {
+                "summary": "Отзыв о выгодной покупке с хорошим качеством товара.",
+                "product_name": "товар",
+                "order_id": null,
+                "sentiment": "positive",
+                "urgency": "low",
+                "category": "price",
+                "reason": "good_value"
+              },
+              "error": null,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        "json_schema": {
+          "success": true,
+          "analysis": {
+            "summary": "Отзыв о выгодной покупке с хорошим качеством товара.",
+            "product_name": "товар",
+            "order_id": null,
+            "sentiment": "positive",
+            "urgency": "low",
+            "category": "price",
+            "reason": "good_value"
+          },
+          "error": null,
+          "elapsed_time_s": 2.7522519580088556,
+          "api_calls": 1,
+          "total_tokens": 1638,
+          "trace": [
+            {
+              "stage": "one_shot",
+              "generation_mode": "json_schema",
+              "json_valid": true,
+              "pydantic_valid": true,
+              "offset_s": 0.0017047079745680094,
+              "latency_s": 2.7503827920299955,
+              "prompt_tokens": 1567,
+              "completion_tokens": 71,
+              "total_tokens": 1638,
+              "success": true,
+              "output_data": {
+                "summary": "Отзыв о выгодной покупке с хорошим качеством товара.",
+                "product_name": "товар",
+                "order_id": null,
+                "sentiment": "positive",
+                "urgency": "low",
+                "category": "price",
+                "reason": "good_value"
+              },
+              "error": null,
+              "finish_reason": "stop"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "R05",
+      "text": "Возврат приняли, но деньги уже две недели не пришли. Прошу перечислить их до завтра.",
+      "expected": {
+        "category": "returns",
+        "reason": "refund_delay",
+        "sentiment": "negative",
+        "urgency": "high",
+        "product_name": null,
+        "order_id": null
+      },
+      "runs": {
+        "json_mode": {
+          "success": true,
+          "analysis": {
+            "summary": "Покупатель жалуется на задержку возврата денег после возврата товара.",
+            "product_name": null,
+            "order_id": null,
+            "sentiment": "negative",
+            "urgency": "high",
+            "category": "returns",
+            "reason": "refund_delay"
+          },
+          "error": null,
+          "elapsed_time_s": 3.2246955840382725,
+          "api_calls": 1,
+          "total_tokens": 1655,
+          "trace": [
+            {
+              "stage": "one_shot",
+              "generation_mode": "json_mode",
+              "json_valid": true,
+              "pydantic_valid": true,
+              "offset_s": 0.0010552500025369227,
+              "latency_s": 3.2234757090336643,
+              "prompt_tokens": 1578,
+              "completion_tokens": 77,
+              "total_tokens": 1655,
+              "success": true,
+              "output_data": {
+                "summary": "Покупатель жалуется на задержку возврата денег после возврата товара.",
+                "product_name": null,
+                "order_id": null,
+                "sentiment": "negative",
+                "urgency": "high",
+                "category": "returns",
+                "reason": "refund_delay"
+              },
+              "error": null,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        "json_schema": {
+          "success": true,
+          "analysis": {
+            "summary": "Покупатель жалуется на задержку возврата денег после возврата товара.",
+            "product_name": null,
+            "order_id": null,
+            "sentiment": "negative",
+            "urgency": "high",
+            "category": "returns",
+            "reason": "refund_delay"
+          },
+          "error": null,
+          "elapsed_time_s": 3.050499791977927,
+          "api_calls": 1,
+          "total_tokens": 1655,
+          "trace": [
+            {
+              "stage": "one_shot",
+              "generation_mode": "json_schema",
+              "json_valid": true,
+              "pydantic_valid": true,
+              "offset_s": 0.0014029999729245901,
+              "latency_s": 3.0483024590066634,
+              "prompt_tokens": 1578,
+              "completion_tokens": 77,
+              "total_tokens": 1655,
+              "success": true,
+              "output_data": {
+                "summary": "Покупатель жалуется на задержку возврата денег после возврата товара.",
+                "product_name": null,
+                "order_id": null,
+                "sentiment": "negative",
+                "urgency": "high",
+                "category": "returns",
+                "reason": "refund_delay"
+              },
+              "error": null,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        "prompt": {
+          "success": true,
+          "analysis": {
+            "summary": "Покупатель жалуется на задержку возврата денег после возврата товара.",
+            "product_name": null,
+            "order_id": null,
+            "sentiment": "negative",
+            "urgency": "high",
+            "category": "returns",
+            "reason": "refund_delay"
+          },
+          "error": null,
+          "elapsed_time_s": 3.1532328329631127,
+          "api_calls": 1,
+          "total_tokens": 1655,
+          "trace": [
+            {
+              "stage": "one_shot",
+              "generation_mode": "prompt",
+              "json_valid": true,
+              "pydantic_valid": true,
+              "offset_s": 0.0019331249641254544,
+              "latency_s": 3.1509124580188654,
+              "prompt_tokens": 1578,
+              "completion_tokens": 77,
+              "total_tokens": 1655,
+              "success": true,
+              "output_data": {
+                "summary": "Покупатель жалуется на задержку возврата денег после возврата товара.",
+                "product_name": null,
+                "order_id": null,
+                "sentiment": "negative",
+                "urgency": "high",
+                "category": "returns",
+                "reason": "refund_delay"
+              },
+              "error": null,
+              "finish_reason": "stop"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "R06",
+      "text": "Проблему уже решили, но оператор разговаривал со мной грубо. Больше к вам не обращусь.",
+      "expected": {
+        "category": "service",
+        "reason": "poor_service",
+        "sentiment": "negative",
+        "urgency": "low",
+        "product_name": null,
+        "order_id": null
+      },
+      "runs": {
+        "json_schema": {
+          "success": true,
+          "analysis": {
+            "summary": "Оператор разговаривал со мной грубо, но проблему уже решили.",
+            "product_name": null,
+            "order_id": null,
+            "sentiment": "negative",
+            "urgency": "low",
+            "category": "service",
+            "reason": "poor_service"
+          },
+          "error": null,
+          "elapsed_time_s": 3.1746577080339193,
+          "api_calls": 1,
+          "total_tokens": 1657,
+          "trace": [
+            {
+              "stage": "one_shot",
+              "generation_mode": "json_schema",
+              "json_valid": true,
+              "pydantic_valid": true,
+              "offset_s": 0.0020207500201649964,
+              "latency_s": 3.1725257500074804,
+              "prompt_tokens": 1582,
+              "completion_tokens": 75,
+              "total_tokens": 1657,
+              "success": true,
+              "output_data": {
+                "summary": "Оператор разговаривал со мной грубо, но проблему уже решили.",
+                "product_name": null,
+                "order_id": null,
+                "sentiment": "negative",
+                "urgency": "low",
+                "category": "service",
+                "reason": "poor_service"
+              },
+              "error": null,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        "prompt": {
+          "success": true,
+          "analysis": {
+            "summary": "Оператор разговаривал со мной грубо, но проблему уже решили.",
+            "product_name": null,
+            "order_id": null,
+            "sentiment": "negative",
+            "urgency": "low",
+            "category": "service",
+            "reason": "poor_service"
+          },
+          "error": null,
+          "elapsed_time_s": 2.911928582994733,
+          "api_calls": 1,
+          "total_tokens": 1657,
+          "trace": [
+            {
+              "stage": "one_shot",
+              "generation_mode": "prompt",
+              "json_valid": true,
+              "pydantic_valid": true,
+              "offset_s": 0.0014154580421745777,
+              "latency_s": 2.9103797919815406,
+              "prompt_tokens": 1582,
+              "completion_tokens": 75,
+              "total_tokens": 1657,
+              "success": true,
+              "output_data": {
+                "summary": "Оператор разговаривал со мной грубо, но проблему уже решили.",
+                "product_name": null,
+                "order_id": null,
+                "sentiment": "negative",
+                "urgency": "low",
+                "category": "service",
+                "reason": "poor_service"
+              },
+              "error": null,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        "json_mode": {
+          "success": true,
+          "analysis": {
+            "summary": "Оператор разговаривал со мной грубо, но проблему уже решили.",
+            "product_name": null,
+            "order_id": null,
+            "sentiment": "negative",
+            "urgency": "low",
+            "category": "service",
+            "reason": "poor_service"
+          },
+          "error": null,
+          "elapsed_time_s": 2.9271077919984236,
+          "api_calls": 1,
+          "total_tokens": 1657,
+          "trace": [
+            {
+              "stage": "one_shot",
+              "generation_mode": "json_mode",
+              "json_valid": true,
+              "pydantic_valid": true,
+              "offset_s": 0.0017842499655671418,
+              "latency_s": 2.9251791670103557,
+              "prompt_tokens": 1582,
+              "completion_tokens": 75,
+              "total_tokens": 1657,
+              "success": true,
+              "output_data": {
+                "summary": "Оператор разговаривал со мной грубо, но проблему уже решили.",
+                "product_name": null,
+                "order_id": null,
+                "sentiment": "negative",
+                "urgency": "low",
+                "category": "service",
+                "reason": "poor_service"
+              },
+              "error": null,
+              "finish_reason": "stop"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "R07",
+      "text": "Кроссовки удобные, но главный минус — их привезли на три дня позже обещанного.",
+      "expected": {
+        "category": "delivery",
+        "reason": "late_delivery",
+        "sentiment": "mixed",
+        "urgency": "low",
+        "product_name": "кроссовки",
+        "order_id": null
+      },
+      "runs": {
+        "prompt": {
+          "success": true,
+          "analysis": {
+            "summary": "Кроссовки оказались позже обещанного срока, но они удобные.",
+            "product_name": "кроссовки",
+            "order_id": null,
+            "sentiment": "neutral",
+            "urgency": "low",
+            "category": "delivery",
+            "reason": "late_delivery"
+          },
+          "error": null,
+          "elapsed_time_s": 3.2757797919912264,
+          "api_calls": 1,
+          "total_tokens": 1658,
+          "trace": [
+            {
+              "stage": "one_shot",
+              "generation_mode": "prompt",
+              "json_valid": true,
+              "pydantic_valid": true,
+              "offset_s": 0.0017261250177398324,
+              "latency_s": 3.273893459001556,
+              "prompt_tokens": 1579,
+              "completion_tokens": 79,
+              "total_tokens": 1658,
+              "success": true,
+              "output_data": {
+                "summary": "Кроссовки оказались позже обещанного срока, но они удобные.",
+                "product_name": "кроссовки",
+                "order_id": null,
+                "sentiment": "neutral",
+                "urgency": "low",
+                "category": "delivery",
+                "reason": "late_delivery"
+              },
+              "error": null,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        "json_mode": {
+          "success": true,
+          "analysis": {
+            "summary": "Кроссовки оказались позже обещанного срока, но они удобные.",
+            "product_name": "кроссовки",
+            "order_id": null,
+            "sentiment": "neutral",
+            "urgency": "low",
+            "category": "delivery",
+            "reason": "late_delivery"
+          },
+          "error": null,
+          "elapsed_time_s": 3.125689833017532,
+          "api_calls": 1,
+          "total_tokens": 1658,
+          "trace": [
+            {
+              "stage": "one_shot",
+              "generation_mode": "json_mode",
+              "json_valid": true,
+              "pydantic_valid": true,
+              "offset_s": 0.0015074170078150928,
+              "latency_s": 3.1240500409621745,
+              "prompt_tokens": 1579,
+              "completion_tokens": 79,
+              "total_tokens": 1658,
+              "success": true,
+              "output_data": {
+                "summary": "Кроссовки оказались позже обещанного срока, но они удобные.",
+                "product_name": "кроссовки",
+                "order_id": null,
+                "sentiment": "neutral",
+                "urgency": "low",
+                "category": "delivery",
+                "reason": "late_delivery"
+              },
+              "error": null,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        "json_schema": {
+          "success": true,
+          "analysis": {
+            "summary": "Кроссовки оказались позже обещанного срока, но они удобные.",
+            "product_name": "кроссовки",
+            "order_id": null,
+            "sentiment": "neutral",
+            "urgency": "low",
+            "category": "delivery",
+            "reason": "late_delivery"
+          },
+          "error": null,
+          "elapsed_time_s": 3.0484405829920433,
+          "api_calls": 1,
+          "total_tokens": 1658,
+          "trace": [
+            {
+              "stage": "one_shot",
+              "generation_mode": "json_schema",
+              "json_valid": true,
+              "pydantic_valid": true,
+              "offset_s": 0.0018318749498575926,
+              "latency_s": 3.046490500040818,
+              "prompt_tokens": 1579,
+              "completion_tokens": 79,
+              "total_tokens": 1658,
+              "success": true,
+              "output_data": {
+                "summary": "Кроссовки оказались позже обещанного срока, но они удобные.",
+                "product_name": "кроссовки",
+                "order_id": null,
+                "sentiment": "neutral",
+                "urgency": "low",
+                "category": "delivery",
+                "reason": "late_delivery"
+              },
+              "error": null,
+              "finish_reason": "stop"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "R08",
+      "text": "Просто образцовая доставка: срок вышел три дня назад, посылки всё ещё нет.",
+      "expected": {
+        "category": "delivery",
+        "reason": "order_not_received",
+        "sentiment": "negative",
+        "urgency": "medium",
+        "product_name": null,
+        "order_id": null
+      },
+      "runs": {
+        "json_mode": {
+          "success": true,
+          "analysis": {
+            "summary": "Заказ не был доставлен вовремя, срок вышел три дня назад.",
+            "product_name": null,
+            "order_id": null,
+            "sentiment": "negative",
+            "urgency": "medium",
+            "category": "delivery",
+            "reason": "late_delivery"
+          },
+          "error": null,
+          "elapsed_time_s": 2.9584187919972464,
+          "api_calls": 1,
+          "total_tokens": 1647,
+          "trace": [
+            {
+              "stage": "one_shot",
+              "generation_mode": "json_mode",
+              "json_valid": true,
+              "pydantic_valid": true,
+              "offset_s": 0.0013737920089624822,
+              "latency_s": 2.9568422499578446,
+              "prompt_tokens": 1574,
+              "completion_tokens": 73,
+              "total_tokens": 1647,
+              "success": true,
+              "output_data": {
+                "summary": "Заказ не был доставлен вовремя, срок вышел три дня назад.",
+                "product_name": null,
+                "order_id": null,
+                "sentiment": "negative",
+                "urgency": "medium",
+                "category": "delivery",
+                "reason": "late_delivery"
+              },
+              "error": null,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        "json_schema": {
+          "success": true,
+          "analysis": {
+            "summary": "Заказ не был доставлен вовремя, срок вышел три дня назад.",
+            "product_name": null,
+            "order_id": null,
+            "sentiment": "negative",
+            "urgency": "medium",
+            "category": "delivery",
+            "reason": "late_delivery"
+          },
+          "error": null,
+          "elapsed_time_s": 2.85713737498736,
+          "api_calls": 1,
+          "total_tokens": 1647,
+          "trace": [
+            {
+              "stage": "one_shot",
+              "generation_mode": "json_schema",
+              "json_valid": true,
+              "pydantic_valid": true,
+              "offset_s": 0.0014587080222554505,
+              "latency_s": 2.8554947919910774,
+              "prompt_tokens": 1574,
+              "completion_tokens": 73,
+              "total_tokens": 1647,
+              "success": true,
+              "output_data": {
+                "summary": "Заказ не был доставлен вовремя, срок вышел три дня назад.",
+                "product_name": null,
+                "order_id": null,
+                "sentiment": "negative",
+                "urgency": "medium",
+                "category": "delivery",
+                "reason": "late_delivery"
+              },
+              "error": null,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        "prompt": {
+          "success": true,
+          "analysis": {
+            "summary": "Заказ не был доставлен вовремя, срок вышел три дня назад.",
+            "product_name": null,
+            "order_id": null,
+            "sentiment": "negative",
+            "urgency": "medium",
+            "category": "delivery",
+            "reason": "late_delivery"
+          },
+          "error": null,
+          "elapsed_time_s": 2.84309966705041,
+          "api_calls": 1,
+          "total_tokens": 1647,
+          "trace": [
+            {
+              "stage": "one_shot",
+              "generation_mode": "prompt",
+              "json_valid": true,
+              "pydantic_valid": true,
+              "offset_s": 0.0013865830260328948,
+              "latency_s": 2.841549541975837,
+              "prompt_tokens": 1574,
+              "completion_tokens": 73,
+              "total_tokens": 1647,
+              "success": true,
+              "output_data": {
+                "summary": "Заказ не был доставлен вовремя, срок вышел три дня назад.",
+                "product_name": null,
+                "order_id": null,
+                "sentiment": "negative",
+                "urgency": "medium",
+                "category": "delivery",
+                "reason": "late_delivery"
+              },
+              "error": null,
+              "finish_reason": "stop"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "R09",
+      "text": "При первом включении новый чайник заискрил и пошёл дым. Это опасно!",
+      "expected": {
+        "category": "product",
+        "reason": "defect",
+        "sentiment": "negative",
+        "urgency": "high",
+        "product_name": "чайник",
+        "order_id": null
+      },
+      "runs": {
+        "json_schema": {
+          "success": true,
+          "analysis": {
+            "summary": "Новый чайник заискрил и начал выделять дым при первом включении, что опасно.",
+            "product_name": "чайник",
+            "order_id": null,
+            "sentiment": "negative",
+            "urgency": "high",
+            "category": "product",
+            "reason": "defect"
+          },
+          "error": null,
+          "elapsed_time_s": 3.7494206249830313,
+          "api_calls": 1,
+          "total_tokens": 1661,
+          "trace": [
+            {
+              "stage": "one_shot",
+              "generation_mode": "json_schema",
+              "json_valid": true,
+              "pydantic_valid": true,
+              "offset_s": 0.0014125839807093143,
+              "latency_s": 3.7478887910256162,
+              "prompt_tokens": 1577,
+              "completion_tokens": 84,
+              "total_tokens": 1661,
+              "success": true,
+              "output_data": {
+                "summary": "Новый чайник заискрил и начал выделять дым при первом включении, что опасно.",
+                "product_name": "чайник",
+                "order_id": null,
+                "sentiment": "negative",
+                "urgency": "high",
+                "category": "product",
+                "reason": "defect"
+              },
+              "error": null,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        "prompt": {
+          "success": false,
+          "analysis": null,
+          "error": "one_shot: Ответ модели не соответствует JSON Schema",
+          "elapsed_time_s": 3.485346290981397,
+          "api_calls": 1,
+          "total_tokens": 1662,
+          "trace": [
+            {
+              "stage": "one_shot",
+              "generation_mode": "prompt",
+              "json_valid": true,
+              "pydantic_valid": false,
+              "offset_s": 0.0013405830250121653,
+              "latency_s": 3.4838073329883628,
+              "prompt_tokens": 1577,
+              "completion_tokens": 85,
+              "total_tokens": 1662,
+              "success": false,
+              "output_data": null,
+              "error": "Ответ модели не соответствует JSON Schema",
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        "json_mode": {
+          "success": false,
+          "analysis": null,
+          "error": "one_shot: Ответ модели не соответствует JSON Schema",
+          "elapsed_time_s": 3.3208257079822943,
+          "api_calls": 1,
+          "total_tokens": 1662,
+          "trace": [
+            {
+              "stage": "one_shot",
+              "generation_mode": "json_mode",
+              "json_valid": true,
+              "pydantic_valid": false,
+              "offset_s": 0.0018102079629898071,
+              "latency_s": 3.3188509170431644,
+              "prompt_tokens": 1577,
+              "completion_tokens": 85,
+              "total_tokens": 1662,
+              "success": false,
+              "output_data": null,
+              "error": "Ответ модели не соответствует JSON Schema",
+              "finish_reason": "stop"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "R10",
+      "text": "В целом всё отлично!",
+      "expected": {
+        "category": "other",
+        "reason": "unspecified",
+        "sentiment": "positive",
+        "urgency": "low",
+        "product_name": null,
+        "order_id": null
+      },
+      "runs": {
+        "prompt": {
+          "success": true,
+          "analysis": {
+            "summary": "Покупатель оценил товар положительно, но не уточнил детали.",
+            "product_name": null,
+            "order_id": null,
+            "sentiment": "positive",
+            "urgency": "low",
+            "category": "product",
+            "reason": "unspecified"
+          },
+          "error": null,
+          "elapsed_time_s": 3.3542534580337815,
+          "api_calls": 1,
+          "total_tokens": 1631,
+          "trace": [
+            {
+              "stage": "one_shot",
+              "generation_mode": "prompt",
+              "json_valid": true,
+              "pydantic_valid": true,
+              "offset_s": 0.0024847080348990858,
+              "latency_s": 3.349721207981929,
+              "prompt_tokens": 1556,
+              "completion_tokens": 75,
+              "total_tokens": 1631,
+              "success": true,
+              "output_data": {
+                "summary": "Покупатель оценил товар положительно, но не уточнил детали.",
+                "product_name": null,
+                "order_id": null,
+                "sentiment": "positive",
+                "urgency": "low",
+                "category": "product",
+                "reason": "unspecified"
+              },
+              "error": null,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        "json_mode": {
+          "success": true,
+          "analysis": {
+            "summary": "Покупатель оценил товар положительно, но не уточнил детали.",
+            "product_name": null,
+            "order_id": null,
+            "sentiment": "positive",
+            "urgency": "low",
+            "category": "product",
+            "reason": "unspecified"
+          },
+          "error": null,
+          "elapsed_time_s": 3.006633334036451,
+          "api_calls": 1,
+          "total_tokens": 1631,
+          "trace": [
+            {
+              "stage": "one_shot",
+              "generation_mode": "json_mode",
+              "json_valid": true,
+              "pydantic_valid": true,
+              "offset_s": 0.004143416997976601,
+              "latency_s": 3.0021343330154195,
+              "prompt_tokens": 1556,
+              "completion_tokens": 75,
+              "total_tokens": 1631,
+              "success": true,
+              "output_data": {
+                "summary": "Покупатель оценил товар положительно, но не уточнил детали.",
+                "product_name": null,
+                "order_id": null,
+                "sentiment": "positive",
+                "urgency": "low",
+                "category": "product",
+                "reason": "unspecified"
+              },
+              "error": null,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        "json_schema": {
+          "success": true,
+          "analysis": {
+            "summary": "Покупатель оценил товар положительно, но не уточнил детали.",
+            "product_name": null,
+            "order_id": null,
+            "sentiment": "positive",
+            "urgency": "low",
+            "category": "product",
+            "reason": "unspecified"
+          },
+          "error": null,
+          "elapsed_time_s": 2.959194041963201,
+          "api_calls": 1,
+          "total_tokens": 1631,
+          "trace": [
+            {
+              "stage": "one_shot",
+              "generation_mode": "json_schema",
+              "json_valid": true,
+              "pydantic_valid": true,
+              "offset_s": 0.0014939999673515558,
+              "latency_s": 2.95748583402019,
+              "prompt_tokens": 1556,
+              "completion_tokens": 75,
+              "total_tokens": 1631,
+              "success": true,
+              "output_data": {
+                "summary": "Покупатель оценил товар положительно, но не уточнил детали.",
+                "product_name": null,
+                "order_id": null,
+                "sentiment": "positive",
+                "urgency": "low",
+                "category": "product",
+                "reason": "unspecified"
+              },
+              "error": null,
+              "finish_reason": "stop"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "R11",
+      "text": "Оформил возврат через личный кабинет. Заявку приняли.",
+      "expected": {
+        "category": "returns",
+        "reason": "return_process",
+        "sentiment": "neutral",
+        "urgency": "low",
+        "product_name": null,
+        "order_id": null
+      },
+      "runs": {
+        "json_mode": {
+          "success": false,
+          "analysis": null,
+          "error": "one_shot: Ответ модели не соответствует JSON Schema",
+          "elapsed_time_s": 3.1690318750333972,
+          "api_calls": 1,
+          "total_tokens": 1650,
+          "trace": [
+            {
+              "stage": "one_shot",
+              "generation_mode": "json_mode",
+              "json_valid": true,
+              "pydantic_valid": false,
+              "offset_s": 0.0012717089848592877,
+              "latency_s": 3.167660416045692,
+              "prompt_tokens": 1572,
+              "completion_tokens": 78,
+              "total_tokens": 1650,
+              "success": false,
+              "output_data": null,
+              "error": "Ответ модели не соответствует JSON Schema",
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        "json_schema": {
+          "success": true,
+          "analysis": {
+            "summary": "Покупатель оформил возврат через личный кабинет и его заявку приняли.",
+            "product_name": null,
+            "order_id": null,
+            "sentiment": "neutral",
+            "urgency": "low",
+            "category": "returns",
+            "reason": "return_process"
+          },
+          "error": null,
+          "elapsed_time_s": 3.060504833003506,
+          "api_calls": 1,
+          "total_tokens": 1649,
+          "trace": [
+            {
+              "stage": "one_shot",
+              "generation_mode": "json_schema",
+              "json_valid": true,
+              "pydantic_valid": true,
+              "offset_s": 0.0012811659835278988,
+              "latency_s": 3.059029833995737,
+              "prompt_tokens": 1572,
+              "completion_tokens": 77,
+              "total_tokens": 1649,
+              "success": true,
+              "output_data": {
+                "summary": "Покупатель оформил возврат через личный кабинет и его заявку приняли.",
+                "product_name": null,
+                "order_id": null,
+                "sentiment": "neutral",
+                "urgency": "low",
+                "category": "returns",
+                "reason": "return_process"
+              },
+              "error": null,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        "prompt": {
+          "success": false,
+          "analysis": null,
+          "error": "one_shot: Ответ модели не соответствует JSON Schema",
+          "elapsed_time_s": 3.0562481250381097,
+          "api_calls": 1,
+          "total_tokens": 1650,
+          "trace": [
+            {
+              "stage": "one_shot",
+              "generation_mode": "prompt",
+              "json_valid": true,
+              "pydantic_valid": false,
+              "offset_s": 0.00111333403037861,
+              "latency_s": 3.0550537499948405,
+              "prompt_tokens": 1572,
+              "completion_tokens": 78,
+              "total_tokens": 1650,
+              "success": false,
+              "output_data": null,
+              "error": "Ответ модели не соответствует JSON Schema",
+              "finish_reason": "stop"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "R12",
+      "text": "Ассортимент магазина разочаровал: в каталоге всего два варианта расцветки.",
+      "expected": {
+        "category": "other",
+        "reason": "other_reason",
+        "sentiment": "negative",
+        "urgency": "low",
+        "product_name": null,
+        "order_id": null
+      },
+      "runs": {
+        "json_schema": {
+          "success": true,
+          "analysis": {
+            "summary": "Отзыв о недостаточном ассортименте магазина.",
+            "product_name": null,
+            "order_id": null,
+            "sentiment": "negative",
+            "urgency": "low",
+            "category": "product",
+            "reason": "product_quality"
+          },
+          "error": null,
+          "elapsed_time_s": 3.161626291985158,
+          "api_calls": 1,
+          "total_tokens": 1650,
+          "trace": [
+            {
+              "stage": "one_shot",
+              "generation_mode": "json_schema",
+              "json_valid": true,
+              "pydantic_valid": true,
+              "offset_s": 0.0010483749792911112,
+              "latency_s": 3.1603152499883436,
+              "prompt_tokens": 1577,
+              "completion_tokens": 73,
+              "total_tokens": 1650,
+              "success": true,
+              "output_data": {
+                "summary": "Отзыв о недостаточном ассортименте магазина.",
+                "product_name": null,
+                "order_id": null,
+                "sentiment": "negative",
+                "urgency": "low",
+                "category": "product",
+                "reason": "product_quality"
+              },
+              "error": null,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        "prompt": {
+          "success": true,
+          "analysis": {
+            "summary": "Отзыв о недостаточном ассортименте магазина.",
+            "product_name": null,
+            "order_id": null,
+            "sentiment": "negative",
+            "urgency": "low",
+            "category": "product",
+            "reason": "product_quality"
+          },
+          "error": null,
+          "elapsed_time_s": 2.864387249981519,
+          "api_calls": 1,
+          "total_tokens": 1650,
+          "trace": [
+            {
+              "stage": "one_shot",
+              "generation_mode": "prompt",
+              "json_valid": true,
+              "pydantic_valid": true,
+              "offset_s": 0.0013151669991202652,
+              "latency_s": 2.8628393749822862,
+              "prompt_tokens": 1577,
+              "completion_tokens": 73,
+              "total_tokens": 1650,
+              "success": true,
+              "output_data": {
+                "summary": "Отзыв о недостаточном ассортименте магазина.",
+                "product_name": null,
+                "order_id": null,
+                "sentiment": "negative",
+                "urgency": "low",
+                "category": "product",
+                "reason": "product_quality"
+              },
+              "error": null,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        "json_mode": {
+          "success": true,
+          "analysis": {
+            "summary": "Отзыв о недостаточном ассортименте магазина.",
+            "product_name": null,
+            "order_id": null,
+            "sentiment": "negative",
+            "urgency": "low",
+            "category": "product",
+            "reason": "product_quality"
+          },
+          "error": null,
+          "elapsed_time_s": 2.8888299579848535,
+          "api_calls": 1,
+          "total_tokens": 1650,
+          "trace": [
+            {
+              "stage": "one_shot",
+              "generation_mode": "json_mode",
+              "json_valid": true,
+              "pydantic_valid": true,
+              "offset_s": 0.0012346250005066395,
+              "latency_s": 2.8875031249481253,
+              "prompt_tokens": 1577,
+              "completion_tokens": 73,
+              "total_tokens": 1650,
+              "success": true,
+              "output_data": {
+                "summary": "Отзыв о недостаточном ассортименте магазина.",
+                "product_name": null,
+                "order_id": null,
+                "sentiment": "negative",
+                "urgency": "low",
+                "category": "product",
+                "reason": "product_quality"
+              },
+              "error": null,
+              "finish_reason": "stop"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "R13",
+      "text": "Заказ №00012345. У рюкзака заедает молния, прошу заменить его.",
+      "expected": {
+        "category": "product",
+        "reason": "defect",
+        "sentiment": "negative",
+        "urgency": "medium",
+        "product_name": "рюкзак",
+        "order_id": "00012345"
+      },
+      "runs": {
+        "prompt": {
+          "success": false,
+          "analysis": null,
+          "error": "one_shot: Ответ модели не соответствует JSON Schema",
+          "elapsed_time_s": 3.7803254580358043,
+          "api_calls": 1,
+          "total_tokens": 1674,
+          "trace": [
+            {
+              "stage": "one_shot",
+              "generation_mode": "prompt",
+              "json_valid": true,
+              "pydantic_valid": false,
+              "offset_s": 0.001240166020579636,
+              "latency_s": 3.7790009999880567,
+              "prompt_tokens": 1584,
+              "completion_tokens": 90,
+              "total_tokens": 1674,
+              "success": false,
+              "output_data": null,
+              "error": "Ответ модели не соответствует JSON Schema",
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        "json_mode": {
+          "success": false,
+          "analysis": null,
+          "error": "one_shot: Ответ модели не соответствует JSON Schema",
+          "elapsed_time_s": 3.6378216670127586,
+          "api_calls": 1,
+          "total_tokens": 1674,
+          "trace": [
+            {
+              "stage": "one_shot",
+              "generation_mode": "json_mode",
+              "json_valid": true,
+              "pydantic_valid": false,
+              "offset_s": 0.0015725830453447998,
+              "latency_s": 3.636048749962356,
+              "prompt_tokens": 1584,
+              "completion_tokens": 90,
+              "total_tokens": 1674,
+              "success": false,
+              "output_data": null,
+              "error": "Ответ модели не соответствует JSON Schema",
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        "json_schema": {
+          "success": true,
+          "analysis": {
+            "summary": "Заказаный рюкзак с заедающей молнией требует замены.",
+            "product_name": "рюкзак",
+            "order_id": "00012345",
+            "sentiment": "negative",
+            "urgency": "low",
+            "category": "product",
+            "reason": "defect"
+          },
+          "error": null,
+          "elapsed_time_s": 3.6525746249826625,
+          "api_calls": 1,
+          "total_tokens": 1673,
+          "trace": [
+            {
+              "stage": "one_shot",
+              "generation_mode": "json_schema",
+              "json_valid": true,
+              "pydantic_valid": true,
+              "offset_s": 0.0010643749847076833,
+              "latency_s": 3.6512408329872414,
+              "prompt_tokens": 1584,
+              "completion_tokens": 89,
+              "total_tokens": 1673,
+              "success": true,
+              "output_data": {
+                "summary": "Заказаный рюкзак с заедающей молнией требует замены.",
+                "product_name": "рюкзак",
+                "order_id": "00012345",
+                "sentiment": "negative",
+                "urgency": "low",
+                "category": "product",
+                "reason": "defect"
+              },
+              "error": null,
+              "finish_reason": "stop"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "R14",
+      "text": "Заказ AB-0042 доставили на два дня раньше срока. Спасибо за скорость!",
+      "expected": {
+        "category": "delivery",
+        "reason": "on_time_delivery",
+        "sentiment": "positive",
+        "urgency": "low",
+        "product_name": null,
+        "order_id": "AB-0042"
+      },
+      "runs": {
+        "json_mode": {
+          "success": true,
+          "analysis": {
+            "summary": "Заказ AB-0042 был доставлен раньше срока, что вызвало удовлетворение.",
+            "product_name": null,
+            "order_id": "AB-0042",
+            "sentiment": "positive",
+            "urgency": "low",
+            "category": "delivery",
+            "reason": "on_time_delivery"
+          },
+          "error": null,
+          "elapsed_time_s": 3.639263209013734,
+          "api_calls": 1,
+          "total_tokens": 1665,
+          "trace": [
+            {
+              "stage": "one_shot",
+              "generation_mode": "json_mode",
+              "json_valid": true,
+              "pydantic_valid": true,
+              "offset_s": 0.0012355000362731516,
+              "latency_s": 3.637689958966803,
+              "prompt_tokens": 1577,
+              "completion_tokens": 88,
+              "total_tokens": 1665,
+              "success": true,
+              "output_data": {
+                "summary": "Заказ AB-0042 был доставлен раньше срока, что вызвало удовлетворение.",
+                "product_name": null,
+                "order_id": "AB-0042",
+                "sentiment": "positive",
+                "urgency": "low",
+                "category": "delivery",
+                "reason": "on_time_delivery"
+              },
+              "error": null,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        "json_schema": {
+          "success": true,
+          "analysis": {
+            "summary": "Заказ AB-0042 был доставлен раньше срока, что вызвало удовлетворение.",
+            "product_name": null,
+            "order_id": "AB-0042",
+            "sentiment": "positive",
+            "urgency": "low",
+            "category": "delivery",
+            "reason": "on_time_delivery"
+          },
+          "error": null,
+          "elapsed_time_s": 3.50449129199842,
+          "api_calls": 1,
+          "total_tokens": 1665,
+          "trace": [
+            {
+              "stage": "one_shot",
+              "generation_mode": "json_schema",
+              "json_valid": true,
+              "pydantic_valid": true,
+              "offset_s": 0.0018045839970000088,
+              "latency_s": 3.5026288329972886,
+              "prompt_tokens": 1577,
+              "completion_tokens": 88,
+              "total_tokens": 1665,
+              "success": true,
+              "output_data": {
+                "summary": "Заказ AB-0042 был доставлен раньше срока, что вызвало удовлетворение.",
+                "product_name": null,
+                "order_id": "AB-0042",
+                "sentiment": "positive",
+                "urgency": "low",
+                "category": "delivery",
+                "reason": "on_time_delivery"
+              },
+              "error": null,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        "prompt": {
+          "success": true,
+          "analysis": {
+            "summary": "Заказ AB-0042 был доставлен раньше срока, что вызвало удовлетворение.",
+            "product_name": null,
+            "order_id": "AB-0042",
+            "sentiment": "positive",
+            "urgency": "low",
+            "category": "delivery",
+            "reason": "on_time_delivery"
+          },
+          "error": null,
+          "elapsed_time_s": 3.496480542002246,
+          "api_calls": 1,
+          "total_tokens": 1665,
+          "trace": [
+            {
+              "stage": "one_shot",
+              "generation_mode": "prompt",
+              "json_valid": true,
+              "pydantic_valid": true,
+              "offset_s": 0.00060450000455603,
+              "latency_s": 3.495798208983615,
+              "prompt_tokens": 1577,
+              "completion_tokens": 88,
+              "total_tokens": 1665,
+              "success": true,
+              "output_data": {
+                "summary": "Заказ AB-0042 был доставлен раньше срока, что вызвало удовлетворение.",
+                "product_name": null,
+                "order_id": "AB-0042",
+                "sentiment": "positive",
+                "urgency": "low",
+                "category": "delivery",
+                "reason": "on_time_delivery"
+              },
+              "error": null,
+              "finish_reason": "stop"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "R15",
+      "text": "Заказ #7b91. Вместо чёрной настольной лампы прислали белую. Прошу обменять.",
+      "expected": {
+        "category": "product",
+        "reason": "item_mismatch",
+        "sentiment": "negative",
+        "urgency": "medium",
+        "product_name": "настольная лампа",
+        "order_id": "7b91"
+      },
+      "runs": {
+        "json_schema": {
+          "success": true,
+          "analysis": {
+            "summary": "Заказанная чёрная настольная лампа была заменена белой. Просьба обменять.",
+            "product_name": "настольная лампа",
+            "order_id": "7b91",
+            "sentiment": "negative",
+            "urgency": "low",
+            "category": "product",
+            "reason": "item_mismatch"
+          },
+          "error": null,
+          "elapsed_time_s": 4.017574874975253,
+          "api_calls": 1,
+          "total_tokens": 1677,
+          "trace": [
+            {
+              "stage": "one_shot",
+              "generation_mode": "json_schema",
+              "json_valid": true,
+              "pydantic_valid": true,
+              "offset_s": 0.0015216669999063015,
+              "latency_s": 4.015980124997441,
+              "prompt_tokens": 1584,
+              "completion_tokens": 93,
+              "total_tokens": 1677,
+              "success": true,
+              "output_data": {
+                "summary": "Заказанная чёрная настольная лампа была заменена белой. Просьба обменять.",
+                "product_name": "настольная лампа",
+                "order_id": "7b91",
+                "sentiment": "negative",
+                "urgency": "low",
+                "category": "product",
+                "reason": "item_mismatch"
+              },
+              "error": null,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        "prompt": {
+          "success": false,
+          "analysis": null,
+          "error": "one_shot: Ответ модели не соответствует JSON Schema",
+          "elapsed_time_s": 3.8530938749900088,
+          "api_calls": 1,
+          "total_tokens": 1679,
+          "trace": [
+            {
+              "stage": "one_shot",
+              "generation_mode": "prompt",
+              "json_valid": true,
+              "pydantic_valid": false,
+              "offset_s": 0.0014452089671976864,
+              "latency_s": 3.8515638330136426,
+              "prompt_tokens": 1584,
+              "completion_tokens": 95,
+              "total_tokens": 1679,
+              "success": false,
+              "output_data": null,
+              "error": "Ответ модели не соответствует JSON Schema",
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        "json_mode": {
+          "success": false,
+          "analysis": null,
+          "error": "one_shot: Ответ модели не соответствует JSON Schema",
+          "elapsed_time_s": 3.836275417008437,
+          "api_calls": 1,
+          "total_tokens": 1679,
+          "trace": [
+            {
+              "stage": "one_shot",
+              "generation_mode": "json_mode",
+              "json_valid": true,
+              "pydantic_valid": false,
+              "offset_s": 0.0014222079771570861,
+              "latency_s": 3.834647042036522,
+              "prompt_tokens": 1584,
+              "completion_tokens": 95,
+              "total_tokens": 1679,
+              "success": false,
+              "output_data": null,
+              "error": "Ответ модели не соответствует JSON Schema",
+              "finish_reason": "stop"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
