@@ -86,7 +86,17 @@ class ToneUrgency(ReviewFields):
     urgency: Urgency = Field(description="Срочность реакции магазина по всему отзыву")
 
 
-class ReviewAnalysis(CategoryReason, ToneUrgency):
+class ReviewDetails(ReviewFields):
+    summary: str = Field(min_length=5, max_length=200, description="Краткое содержание отзыва")
+    product_name: str | None = Field(
+        min_length=1, max_length=100, description="Название товара, если он указан"
+    )
+    order_id: str | None = Field(
+        min_length=1, max_length=50, description="Номер заказа, если он указан"
+    )
+
+
+class ReviewAnalysis(CategoryReason, ToneUrgency, ReviewDetails):
     pass
 
 
@@ -112,6 +122,13 @@ high — отзыв сообщает о риске для здоровья ил�
 не задаёт новый срочный дедлайн. medium — нерешённая проблема требует реакции магазина.
 low — похвала, нейтральное сообщение, общее впечатление или уже решённая проблема.
 Интенсивность недовольства сама по себе не определяет срочность."""
+
+REVIEW_DETAILS_TASK = """В summary кратко передай смысл отзыва на русском языке.
+В product_name укажи название товара в именительном падеже со строчной буквы, сохрани написание
+марки и модели. Если есть только общие слова «товар», «комплект» или «покупка», верни null.
+В order_id скопируй номер заказа строкой без префикса № или #. Сохрани ведущие нули,
+регистр букв и дефисы. Не путай номер заказа с другими числами в отзыве.
+Если название товара или номер заказа отсутствуют, укажи null в соответствующем поле."""
 
 
 @dataclass
@@ -145,6 +162,10 @@ class RunResult:
     @property
     def success(self) -> bool:
         return self.analysis is not None
+
+    def matches_expected(self, expected: dict) -> bool:
+        # У одного отзыва может быть несколько верных формулировок summary.
+        return self.analysis is not None and self.analysis.model_dump(exclude={"summary"}) == expected
 
     @property
     def api_calls(self) -> int:
@@ -275,22 +296,27 @@ class ReviewAnalyzer:
     # Один запрос на все поля.
     async def workflow_one_shot(self, text: str, ctx: RunContext) -> ReviewAnalysis:
         return await self.ask_json(
-            ReviewAnalysis, CATEGORY_REASON_TASK + "\n" + TONE_URGENCY_TASK,
+            ReviewAnalysis, "\n".join((CATEGORY_REASON_TASK, TONE_URGENCY_TASK, REVIEW_DETAILS_TASK)),
             text, ctx=ctx, stage="one_shot",
         )
 
-    # Два независимых запроса.
+    # Три независимых запроса.
     async def workflow_parallel(self, text: str, ctx: RunContext) -> ReviewAnalysis:
-        category_reason, tone_urgency = await asyncio.gather(
+        category_reason, tone_urgency, review_details = await asyncio.gather(
             self.ask_json(CategoryReason, CATEGORY_REASON_TASK, text, ctx=ctx, stage="category_reason"),
             self.ask_json(ToneUrgency, TONE_URGENCY_TASK, text, ctx=ctx, stage="tone_urgency"),
+            self.ask_json(ReviewDetails, REVIEW_DETAILS_TASK, text, ctx=ctx, stage="review_details"),
             return_exceptions=True,
         )
         if isinstance(category_reason, BaseException):
             raise category_reason
         if isinstance(tone_urgency, BaseException):
             raise tone_urgency
-        return ReviewAnalysis(**category_reason.model_dump(), **tone_urgency.model_dump())
+        if isinstance(review_details, BaseException):
+            raise review_details
+        return ReviewAnalysis(
+            **category_reason.model_dump(), **tone_urgency.model_dump(), **review_details.model_dump()
+        )
 
     # Запуск выбранной архитектуры.
     async def run_workflow(self, name: WorkflowName, text: str) -> RunResult:

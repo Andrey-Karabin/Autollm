@@ -16,7 +16,7 @@ from config import PROJECT_ROOT
 from data import CASES
 from workflows import WORKFLOWS, ReviewAnalyzer, RunResult, create_analyzer, run_to_dict
 
-SCORED_FIELDS = ("category", "reason", "sentiment", "urgency")
+SCORED_FIELDS = ("category", "reason", "sentiment", "urgency", "product_name", "order_id")
 
 
 # Метрики одной архитектуры.
@@ -36,8 +36,7 @@ def summarize(results: list[tuple[dict, RunResult]]) -> dict:
             for field in SCORED_FIELDS
         },
         "full_exact_match_rate": mean(
-            run.analysis is not None and run.analysis.model_dump() == case["expected"]
-            for case, run in results
+            run.matches_expected(case["expected"]) for case, run in results
         ),
         "mean_elapsed_time_s": mean(run.elapsed_time_s for _, run in results),
         "mean_calls": mean(run.api_calls for _, run in results),

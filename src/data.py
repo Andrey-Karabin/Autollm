@@ -8,7 +8,9 @@ CASES = [
             "category": "delivery",
             "reason": "on_time_delivery",
             "sentiment": "positive",
-            "urgency": "low"
+            "urgency": "low",
+            "product_name": None,
+            "order_id": None
         }
     },
     {
@@ -18,7 +20,9 @@ CASES = [
             "category": "product",
             "reason": "defect",
             "sentiment": "negative",
-            "urgency": "medium"
+            "urgency": "medium",
+            "product_name": "рюкзак",
+            "order_id": None
         }
     },
     {
@@ -28,7 +32,9 @@ CASES = [
             "category": "packaging",
             "reason": "damaged_packaging",
             "sentiment": "negative",
-            "urgency": "low"
+            "urgency": "low",
+            "product_name": None,
+            "order_id": None
         }
     },
     {
@@ -38,7 +44,9 @@ CASES = [
             "category": "price",
             "reason": "good_value",
             "sentiment": "positive",
-            "urgency": "low"
+            "urgency": "low",
+            "product_name": None,
+            "order_id": None
         }
     },
     {
@@ -48,7 +56,9 @@ CASES = [
             "category": "returns",
             "reason": "refund_delay",
             "sentiment": "negative",
-            "urgency": "high"
+            "urgency": "high",
+            "product_name": None,
+            "order_id": None
         }
     },
     {
@@ -58,7 +68,9 @@ CASES = [
             "category": "service",
             "reason": "poor_service",
             "sentiment": "negative",
-            "urgency": "low"
+            "urgency": "low",
+            "product_name": None,
+            "order_id": None
         }
     },
     {
@@ -68,7 +80,9 @@ CASES = [
             "category": "delivery",
             "reason": "late_delivery",
             "sentiment": "mixed",
-            "urgency": "low"
+            "urgency": "low",
+            "product_name": "кроссовки",
+            "order_id": None
         }
     },
     {
@@ -78,7 +92,9 @@ CASES = [
             "category": "delivery",
             "reason": "order_not_received",
             "sentiment": "negative",
-            "urgency": "medium"
+            "urgency": "medium",
+            "product_name": None,
+            "order_id": None
         }
     },
     {
@@ -88,7 +104,9 @@ CASES = [
             "category": "product",
             "reason": "defect",
             "sentiment": "negative",
-            "urgency": "high"
+            "urgency": "high",
+            "product_name": "чайник",
+            "order_id": None
         }
     },
     {
@@ -98,7 +116,9 @@ CASES = [
             "category": "other",
             "reason": "unspecified",
             "sentiment": "positive",
-            "urgency": "low"
+            "urgency": "low",
+            "product_name": None,
+            "order_id": None
         }
     },
     {
@@ -108,7 +128,9 @@ CASES = [
             "category": "returns",
             "reason": "return_process",
             "sentiment": "neutral",
-            "urgency": "low"
+            "urgency": "low",
+            "product_name": None,
+            "order_id": None
         }
     },
     {
@@ -118,7 +140,45 @@ CASES = [
             "category": "other",
             "reason": "other_reason",
             "sentiment": "negative",
-            "urgency": "low"
+            "urgency": "low",
+            "product_name": None,
+            "order_id": None
+        }
+    },
+    {
+        "id": "R13",
+        "text": "Заказ №00012345. У рюкзака заедает молния, прошу заменить его.",
+        "expected": {
+            "category": "product",
+            "reason": "defect",
+            "sentiment": "negative",
+            "urgency": "medium",
+            "product_name": "рюкзак",
+            "order_id": "00012345"
+        }
+    },
+    {
+        "id": "R14",
+        "text": "Заказ AB-0042 доставили на два дня раньше срока. Спасибо за скорость!",
+        "expected": {
+            "category": "delivery",
+            "reason": "on_time_delivery",
+            "sentiment": "positive",
+            "urgency": "low",
+            "product_name": None,
+            "order_id": "AB-0042"
+        }
+    },
+    {
+        "id": "R15",
+        "text": "Заказ #7b91. Вместо чёрной настольной лампы прислали белую. Прошу обменять.",
+        "expected": {
+            "category": "product",
+            "reason": "item_mismatch",
+            "sentiment": "negative",
+            "urgency": "medium",
+            "product_name": "настольная лампа",
+            "order_id": "7b91"
         }
     }
 ]

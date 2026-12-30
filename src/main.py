@@ -37,7 +37,7 @@ async def main() -> int:
             run = await analyzer.run_workflow(workflow, case["text"])
             details = run_to_dict(run)
             if "expected" in case:
-                details["matches_expected"] = details["analysis"] == case["expected"]
+                details["matches_expected"] = run.matches_expected(case["expected"])
             runs[workflow] = details
 
     result = {"provider": analyzer.provider, "model": analyzer.model, **case, "runs": runs}
