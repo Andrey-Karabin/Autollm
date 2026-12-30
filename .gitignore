@@ -203,3 +203,5 @@ cython_debug/
 .cursorignore
 .cursorindexingignore
 
+#macos
+.DS_Store
