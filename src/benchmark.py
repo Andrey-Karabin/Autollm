@@ -12,11 +12,10 @@ from tempfile import NamedTemporaryFile
 
 import pandas as pd
 
+from config import PROJECT_ROOT
 from data import CASES
 from workflows import WORKFLOWS, ReviewAnalyzer, RunResult, create_analyzer, run_to_dict
 
-# Путь для сохранения отчёта.
-REPORT_PATH = Path(__file__).resolve().parents[1] / "results" / "results.json"
 SCORED_FIELDS = ("category", "reason", "sentiment", "urgency")
 
 
@@ -63,6 +62,7 @@ async def run_benchmark(analyzer: ReviewAnalyzer, output: Path) -> int:
 
     summary = {method: summarize(runs) for method, runs in results.items()}
     report = {
+        "provider": analyzer.provider,
         "model": analyzer.model,
         "json_mode": analyzer.use_json_mode,
         "started_at": started.isoformat(),
@@ -92,9 +92,11 @@ async def main() -> int:
         print(exc, file=sys.stderr)
         return 1
 
+    output = PROJECT_ROOT / "results" / analyzer.provider / "results.json"
+    print(f"Провайдер {analyzer.provider}, модель {analyzer.model}", file=sys.stderr)
     async with analyzer.client:
         try:
-            return await run_benchmark(analyzer, REPORT_PATH)
+            return await run_benchmark(analyzer, output)
         except OSError as exc:
             print(f"Ошибка записи отчёта: {exc}", file=sys.stderr)
             return 1

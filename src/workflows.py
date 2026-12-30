@@ -1,17 +1,17 @@
-"""Анализ отзывов через OpenRouter."""
+"""Анализ отзывов """
 
 from __future__ import annotations
 
 import asyncio
 import json
-import os
 import time
 from dataclasses import asdict, dataclass, field
 from typing import Literal, Self
 
-from dotenv import load_dotenv
 from openai import APIConnectionError, APIError, APIStatusError, APITimeoutError, AsyncOpenAI
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, model_validator
+
+from config import load_config
 
 # Поставьте False, если модель не поддерживает JSON mode.
 USE_JSON_MODE = True
@@ -174,19 +174,22 @@ class ModelResponseError(ValueError):
     pass
 
 
-def describe_error(exc: Exception) -> str:
+def describe_error(exc: Exception, provider: str = "LLM") -> str:
     if isinstance(exc, APITimeoutError):
-        return "Тайм-аут запроса OpenRouter"
+        return f"Тайм-аут запроса к {provider}"
     if isinstance(exc, APIConnectionError):
-        return "Ошибка соединения с OpenRouter"
+        if provider == "ollama":
+            return "Нет соединения с Ollama. Запустите Ollama и проверьте OLLAMA_BASE_URL."
+        return f"Ошибка соединения с {provider}"
     if isinstance(exc, APIStatusError):
         status = exc.status_code
         details = {
-            401: "проверьте OPENROUTER_API_KEY",
+            401: "проверьте ключ API",
             402: "недостаточно средств",
+            404: "проверьте адрес API и наличие модели",
             429: "превышен лимит запросов",
         }
-        return f"OpenRouter HTTP {status}: {details.get(status, type(exc).__name__)}"
+        return f"{provider} HTTP {status}: {details.get(status, type(exc).__name__)}"
     if isinstance(exc, ValidationError):
         errors = exc.errors(include_url=False, include_context=False, include_input=False)
         if any(error["type"] == "json_invalid" for error in errors):
@@ -200,13 +203,16 @@ def describe_error(exc: Exception) -> str:
 
 
 class ReviewAnalyzer:
-    def __init__(self, client: AsyncOpenAI, model: str, *, use_json_mode: bool = True):
+    def __init__(
+        self, client: AsyncOpenAI, model: str, *, provider: str, use_json_mode: bool = True,
+    ):
         self.client = client
         self.model = model
+        self.provider = provider
         self.use_json_mode = use_json_mode
         self.request_gate = asyncio.Semaphore(3)
 
-    # Запрос к OpenRouter и проверка JSON.
+    # Запрос к модели и проверка JSON.
     async def ask_json[Result: BaseModel](
         self,
         schema: type[Result],
@@ -245,7 +251,7 @@ class ReviewAnalyzer:
                 parsed = schema.model_validate_json(raw)
                 return parsed
             except (APIError, ValidationError, ModelResponseError) as exc:
-                error = describe_error(exc)
+                error = describe_error(exc, self.provider)
                 raise
             finally:
                 prompt_tokens = getattr(usage, "prompt_tokens", None)
@@ -299,7 +305,7 @@ class ReviewAnalyzer:
             analysis = await workflow(self, text.strip(), ctx)
         except (APIError, ValidationError, ModelResponseError) as exc:
             errors = [f"{step.stage}: {step.error}" for step in ctx.trace if step.error is not None]
-            error = " | ".join(errors) or describe_error(exc)
+            error = " | ".join(errors) or describe_error(exc, self.provider)
         return RunResult(name, analysis, time.perf_counter() - ctx.start_s, ctx.trace, error)
 
 
@@ -309,15 +315,12 @@ WORKFLOWS = {
 }
 
 
-# Ключ и модель задаются в .env.
 def create_analyzer() -> ReviewAnalyzer:
-    load_dotenv()
-    api_key = os.getenv("OPENROUTER_API_KEY", "").strip()
-    model = os.getenv("OPENROUTER_MODEL", "").strip()
-    if not api_key or not model:
-        raise ValueError("Укажите OPENROUTER_API_KEY и OPENROUTER_MODEL в .env или окружении.")
-
+    config = load_config()
     client = AsyncOpenAI(
-        api_key=api_key, base_url="https://openrouter.ai/api/v1", timeout=60, max_retries=0,
+        api_key=config.api_key,
+        base_url=config.base_url,
+        timeout=120 if config.provider == "ollama" else 60,
+        max_retries=0,
     )
-    return ReviewAnalyzer(client, model, use_json_mode=USE_JSON_MODE)
+    return ReviewAnalyzer(client, config.model, provider=config.provider, use_json_mode=USE_JSON_MODE)
